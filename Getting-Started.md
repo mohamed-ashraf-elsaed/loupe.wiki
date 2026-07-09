@@ -31,11 +31,11 @@ Then open:
 Or via npm:
 
 ```bash
-npm i @loupe/sdk
+npm i @loupekit/sdk
 ```
 
 ```ts
-import { init } from "@loupe/sdk";
+import { init } from "@loupekit/sdk";
 init({ projectKey: "pk_live_…", user: currentUser, userHmac });
 ```
 

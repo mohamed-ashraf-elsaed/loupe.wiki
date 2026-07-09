@@ -45,8 +45,8 @@ PM sees it move to **Done** on the [dashboard](Getting-Started).
 sequenceDiagram
   actor Dev as Developer
   participant Claude as Claude Code
-  participant MCP as @loupe/mcp
-  participant API as @loupe/server
+  participant MCP as @loupekit/mcp
+  participant API as @loupekit/server
   Dev->>Claude: "work through Loupe comments"
   Claude->>MCP: list_comments
   MCP->>API: GET /v1/comments (admin)

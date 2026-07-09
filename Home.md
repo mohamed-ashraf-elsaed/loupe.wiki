@@ -28,11 +28,11 @@ SDK (in the product) → backend API → Postgres + object storage
 
 | Package | Responsibility |
 |---|---|
-| `@loupe/shared` | Canonical types + `normalizeUrl` |
-| `@loupe/sdk` | The embeddable browser widget |
-| `@loupe/server` | API, Postgres, object storage, auth, static hosting |
-| `@loupe/dashboard` | Kanban triage board |
-| `@loupe/mcp` | MCP server for Claude Code |
-| `@loupe/extension` | MV3 browser extension |
+| `@loupekit/shared` | Canonical types + `normalizeUrl` |
+| `@loupekit/sdk` | The embeddable browser widget |
+| `@loupekit/server` | API, Postgres, object storage, auth, static hosting |
+| `@loupekit/dashboard` | Kanban triage board |
+| `@loupekit/mcp` | MCP server for Claude Code |
+| `@loupekit/extension` | MV3 browser extension |
 
 MIT licensed · TypeScript · [Source on GitHub](https://github.com/mohamed-ashraf-elsaed/loupe)
