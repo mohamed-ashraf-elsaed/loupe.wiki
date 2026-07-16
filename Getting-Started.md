@@ -39,7 +39,7 @@ import { init } from "@loupekit/sdk";
 init({ projectKey: "pk_live_…", user: currentUser, userHmac });
 ```
 
-The toolbar renders only for the identified user. See **[Authentication](Authentication)**
+The control panel renders only for the identified user. See **[Authentication](Authentication)**
 for how the HMAC works.
 
 ## Configuration

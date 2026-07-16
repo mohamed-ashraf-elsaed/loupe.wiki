@@ -8,6 +8,12 @@ Everything Loupe does, at a glance.
 - **Element context** — every comment stores the target's `outerHTML` and a curated slice of computed styles.
 - **Privacy** — mark elements `data-loupe-redact` to blur/exclude them from screenshots.
 
+## Control
+- **Dockable, DevTools-style panel** — one control (header + tools + comment list) that docks to the **left**, **right**, or **bottom** edge, or **floats** as a movable, resizable window. Docked edges push the host page over so the panel never covers content.
+- **Light / dark theme** — toggle in the header; dark by default. Position, theme, and open state persist.
+- **Mobile bottom sheet** — on viewports ≤ 640px the panel becomes a bottom sheet, shrinking to a header+tools bar while a tool is active so the page stays tappable.
+- **Free-region + free notes** — drag a free-size box to screenshot an area, or drop a page-level note anywhere (no element, no screenshot).
+
 ## Durability
 - **Re-anchoring across redeploys** — a multi-signal fingerprint re-resolves the element even after the markup changes. See [Re-anchoring](Re-anchoring).
 - **Shadow-DOM isolation** — the widget's CSS never leaks into the host page and the host CSS can't break the widget.
