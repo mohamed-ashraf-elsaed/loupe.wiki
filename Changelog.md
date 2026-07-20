@@ -8,6 +8,30 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.7.0] — 2026-07-20
+
+Close the loop with Claude, plus screen recording and a two-page sidebar.
+
+### Added
+- **Claude modification loop** — MCP `get_comment` now returns the **actual screenshot as an
+  image** (not just a URL) with the element HTML & computed styles, and a new
+  `propose_change(id, html, css?, notes?)` tool writes Claude's **modified HTML/CSS back** onto
+  the comment. The dashboard shows it as copyable code plus a **live before/after preview**
+  (sandboxed iframe). Mirrored in the Laravel MCP server.
+- **Screen recording** — a new **Record** tool captures a screen video of a drag-selected
+  region (same UX as Region) via `getDisplayMedia` + canvas crop, saved as `.webm`
+  (duration-capped, Stop button). Plays back inline in the widget and dashboard. Overridable
+  via the `captureRecording` config seam.
+- **Two-page sidebar** on both the widget dock and the dashboard — **Comments** and
+  **Connect Claude** (MCP setup steps) — plus an "Integrates with" row
+  (GitHub / Slack / Telegram / Linear). The widget list no longer shows the author name.
+
+### Changed
+- **Data model (additive)** — `Comment` gains `recording` and `proposal`; new nullable columns
+  on both the Node and Laravel schemas; blob storage carries a content type (serves
+  `video/webm` as well as `image/png`; legacy ext-less ids resolve to png). Back-compat —
+  drop-in upgrade.
+
 ## [0.6.0] — 2026-07-17
 
 The widget becomes a dockable, DevTools-style control.

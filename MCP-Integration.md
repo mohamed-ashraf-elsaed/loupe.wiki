@@ -26,7 +26,8 @@ Code can act on directly — with the full context needed to make the change.
 | Tool | Purpose |
 |---|---|
 | `list_comments(status?, url?)` | The backlog — open feedback as tasks |
-| `get_comment(id)` | Full context: request, page, target element HTML, computed styles, screenshot URL |
+| `get_comment(id)` | Full context: request, page, target element HTML, computed styles, the **screenshot as an image**, and any screen-recording URL |
+| `propose_change(id, html, css?, notes?)` | Write the **modified HTML/CSS** back onto the comment — the dashboard renders it as code + a live before/after preview for the dev team |
 | `update_status(id, status)` | Mark `in_progress` / `done` — closes the loop back to the PM |
 
 ## The workflow
@@ -36,7 +37,9 @@ Open the repo in Claude Code and say:
 > "List the open Loupe comments and work through them."
 
 Claude calls `list_comments`, then `get_comment` for each — receiving the exact element,
-its HTML and styles, and a screenshot — makes the change, and calls `update_status`. The
+its HTML and styles, and the **screenshot as an image** — rewrites the UI, calls
+`propose_change` to send the modified HTML/CSS back to the dashboard, and calls
+`update_status`. The
 PM sees it move to **Done** on the [dashboard](Getting-Started).
 
 ## Sequence
@@ -52,7 +55,9 @@ sequenceDiagram
   MCP->>API: GET /v1/comments (admin)
   API-->>Claude: backlog
   Claude->>MCP: get_comment(id)
-  MCP-->>Claude: request + HTML + styles + screenshot URL
-  Claude->>Claude: make the change
+  MCP-->>Claude: request + HTML + styles + screenshot image + recording
+  Claude->>Claude: rewrite the UI
+  Claude->>MCP: propose_change(id, html, css?, notes?)
+  MCP->>API: PATCH /v1/comments/:id (proposal)
   Claude->>MCP: update_status(done)
 ```
