@@ -11,6 +11,7 @@
 - [Authentication](Authentication)
 - [MCP Integration](MCP-Integration)
 - [Browser Extension](Browser-Extension)
+- [Loupe Hub](Loupe-Hub)
 
 **Reference**
 - [Testing](Testing)

@@ -106,6 +106,7 @@ flowchart TD
 | `@loupekit/dashboard` | browser | tsup (ESM) | Kanban triage board |
 | `@loupekit/mcp` | Node (native TS) | none | MCP server for Claude Code |
 | `@loupekit/extension` | browser | tsup (IIFE) | MV3 extension, pixel-perfect capture |
+| `@loupekit/hub` (private) | Node (native TS) | none | Orgs/members/projects dashboard; verifies issues, forwards to signed webhooks — see [Loupe Hub](Loupe-Hub) |
 
 ## Re-anchoring: the crown jewel
 

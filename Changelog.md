@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.8.0] — 2026-09-24
+
+Loupe Hub: route feedback to your team's webhook, gated by organization membership.
+
+### Added
+- **Loupe Hub** (`packages/hub`, private) — a minimal hosted service with Google sign-in.
+  Organization owners add allowed members (Google emails and/or one email domain) and create
+  projects with a Project ID (`prj_…`), Project Secret (`psk_…`), webhook URL and webhook
+  signing secret (`whs_…`), shown once and rotatable. `POST /v1/issues` verifies the project
+  HMAC (±5 min), checks the submitter belongs to the organization (`403` otherwise) and forwards
+  the issue to the project webhook, signed, with a 10 s timeout and 3 attempts. The dashboard
+  lists the last 20 deliveries. Includes GCP deploy scripts (e2-micro, Node 24, Postgres 16,
+  Caddy HTTPS, systemd). See [Loupe Hub](Loupe-Hub).
+- **Laravel → Hub forwarding** — new `loupe.hub.*` config (`LOUPE_HUB_URL`,
+  `LOUPE_PROJECT_ID`, `LOUPE_PROJECT_SECRET`). When all three are set, each new comment
+  dispatches a queued `SendToHub` job signed with the Project Secret and carrying the
+  logged-in user's email. Hub failures are logged and never break comment creation.
+
 ## [0.7.0] — 2026-07-20
 
 Close the loop with Claude, plus screen recording and a two-page sidebar.

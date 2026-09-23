@@ -33,6 +33,11 @@ Everything Loupe does, at a glance.
 - **MCP server** — comments become a task backlog for Claude Code, complete with element HTML, styles, and the **screenshot as an image**. Claude sends its **modified HTML/CSS back** via `propose_change`, closing the loop to the dev team's dashboard. See [MCP Integration](MCP-Integration).
 - **`llms.txt`** — machine-readable project facts for AI agents.
 
+## Team routing (Loupe Hub)
+- **Organizations & allowed members** — Google sign-in; owners add members by email or allow one email domain. See [Loupe Hub](Loupe-Hub).
+- **Verified forwarding** — signed issues are accepted only from organization members and forwarded to a signed per-project webhook, with retries and a delivery log.
+- **Laravel integration** — three env keys (`LOUPE_HUB_URL`, `LOUPE_PROJECT_ID`, `LOUPE_PROJECT_SECRET`) send every new comment to Hub.
+
 ## Delivery
 - **npm package** and **`<script>` tag** for the SDK.
 - **MV3 browser extension** for any site.
