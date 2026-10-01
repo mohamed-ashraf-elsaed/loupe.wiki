@@ -8,6 +8,16 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.8.1] — 2026-10-01
+
+Versioned Laravel asset URLs, so an upgrade can't be served stale from a CDN cache.
+
+### Fixed
+- **The Laravel widget and dashboard asset URLs are versioned** (`…/loupe.js?v=…`). A new build
+  is a new URL, so a CDN edge (e.g. Cloudflare) or a browser can no longer keep serving the
+  previous SDK after an upgrade — the cause of the Record tool going missing behind Cloudflare.
+  See [Changelog](Changelog) and the repo's `CHANGELOG.md` for the full entry.
+
 ## [0.8.0] — 2026-09-24
 
 Loupe Hub: route feedback to your team's webhook, gated by organization membership.
