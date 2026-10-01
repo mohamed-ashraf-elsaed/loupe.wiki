@@ -8,6 +8,28 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.9.0] — 2026-10-01
+
+An issue form in the widget: a title, a description, and multiple attachments.
+
+### Added
+- **A real issue form** — the composer takes a **Title** and a **Description**, plus
+  **Attachments** (several images and/or videos, with size caps). Free notes get the same form.
+- **Search** and **collapsible comment cards** in the widget list and on the dashboard board,
+  with kind/device filters and a newest/oldest sort.
+- **MCP**: `get_comment` reports the title and every attachment and embeds each image
+  attachment as a real image block; `list_comments` reports the title and attachment count.
+- **Laravel**: `title` and `attachments` columns on `loupe_comments`.
+
+### Removed
+- **"Copy for Claude"** in the widget and the dashboard — the MCP `get_comment` tool carries
+  more than the clipboard prompt did.
+
+### Changed
+- Tickets filed from a Loupe Hub issue keep the element HTML **out of the description** and in
+  a `loupe_context` column (available to the tech team and to Claude); every image **and video**
+  attachment is attached to the ticket, and videos play in the ticket drawer.
+
 ## [0.8.1] — 2026-10-01
 
 Versioned Laravel asset URLs, so an upgrade can't be served stale from a CDN cache.
