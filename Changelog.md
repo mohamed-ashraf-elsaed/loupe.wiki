@@ -8,6 +8,19 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.9.1] — 2026-10-01
+
+### Fixed
+- **Laravel: a custom `config('loupe.user_resolver')` is honoured by the identity check.**
+  The widget posts the identity it was handed; the check compared it against the raw session
+  user instead, so a host app that describes a different identity — e.g. attributing comments
+  made while an admin impersonates a user to the admin — was rejected with *"cannot post as
+  another user"*. The check and `author_id` now use the described identity.
+
+  This is the seam behind ConvertedOrders' impersonation support: the widget stays available
+  while impersonating, and the comment (and its Hub issue) belongs to the administrator, not
+  the impersonated account.
+
 ## [0.9.0] — 2026-10-01
 
 An issue form in the widget: a title, a description, and multiple attachments.
