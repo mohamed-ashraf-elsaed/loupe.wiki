@@ -16,6 +16,7 @@ Everything Loupe does, at a glance.
 - **Thread lifecycle & review** — lifecycle chips (Sent → In PR → Review preview → Reviewed), PR links, a checks meter, a review banner with Approve/Add comment, and an origin compare of the request against Claude's proposal
 - **Generate + iterate** — a sandboxed preview plane, opacity comparison, undo and iteration history behind `init({ generate })`, with local-AI endpoint/model configuration
 - **Consent-gated agent navigation** — `requestNavigation()` asks; nothing navigates without an explicit grant
+- **Local bridge** — the MCP server hosts a loopback bridge so the browser and the agent can see each other: selection ingest/latest/history, an agent registry with heartbeat, and SSE thread updates
 - **Activity Monitor** — status dot, session summary, tool chips and a live feed fed by `trackActivity()`
 - **Project manager** — link the page to a repo from a searchable host list, manage environment URLs; scope chips carry counts (Home · Comments · Connect Claude; Home carries the stat tiles, scope switch and recent feedback)
 - **Panel shell** — position menu (left/bottom/right/float), five accent colours, a settings dropdown (hover hints / markers / page paths), and a minimize bar

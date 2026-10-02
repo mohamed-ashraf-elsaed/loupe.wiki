@@ -8,6 +8,28 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.17] — 2026-10-02
+
+### Added
+- **A local bridge in the MCP server** (`packages/mcp/src/bridge/`), bound to `127.0.0.1` only, so the
+  browser and an agent process can finally see each other: `POST /selection` ingests an element's
+  context, `/selection/latest` and `/selection/history` read it back, and the store is a bounded ring
+  (default 50) with `correlationId` lookup.
+- **Strict ingest validation** — a half-formed selection is worse than a rejected one, so required
+  fields are required, optional fields are type-checked, and unknown keys are dropped rather than
+  passed on as "element context".
+- **An agent registry with heartbeat.** Agents register with `(name, type, workspace)`, are evicted
+  after 30s of silence (swept every 10s), and their ids are derived from the identity so a restart
+  lands on the same row instead of leaving a ghost in the picker.
+- **SSE** on `/events`, with `/thread-updates` as the thread-only view and a 15s keep-alive comment.
+  `update_status` and `propose_change` publish to it, so the panel updates in place.
+- CORS limited to `chrome-extension://` and loopback origins; request bodies capped; a busy port is
+  retried five times, then logged and skipped rather than fatal; graceful shutdown on SIGINT/SIGTERM.
+
+### Fixed
+- The MCP server could not start from a source checkout at all — two classes used constructor parameter
+  properties, which Node's strip-only TypeScript mode rejects.
+
 ## [0.10.16] — 2026-10-02
 
 ### Added
