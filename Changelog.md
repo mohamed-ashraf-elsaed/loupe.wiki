@@ -8,6 +8,22 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.23] — 2026-10-02
+
+### Added
+- **Mentions** — `@name` in a reply is parsed, resolved and acted on. Emails, code spans and trailing
+  punctuation are excluded; a handle matching nobody is reported rather than dropped.
+- **In-app notifications** — a mention notifies each person once (never the author), with an "N mentions
+  waiting" block in Home, a click through to the thread and Mark as read.
+- **"Needs you", centralised** — one predicate for a thread in review, an agent's unanswered question and
+  a failed run, deliberately excluding threads an agent is still working on.
+- **`GET /v1/people`** — who can be mentioned, derived from who has taken part.
+
+### Fixed
+- The same person could appear twice in the mention list (duplicate notifications).
+- `loadNotifications` trusted the adapter's shape and could leave `notifications` undefined, taking the
+  Home render down.
+
 ## [0.10.22] — 2026-10-02
 
 ### Added
