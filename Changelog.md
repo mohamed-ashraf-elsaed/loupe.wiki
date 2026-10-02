@@ -8,6 +8,34 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.14] — 2026-10-02
+
+### Added
+- **A reusable tab API.** `init({ tabs: [...] })` registers host sidebar pages. Each tab gets a
+  `LoupeTabContext` (projectKey, apiBase, user, comments, url, version, plus `track`/`open`/`close`)
+  and returns markup or an element. A tab that throws renders an error card instead of taking the
+  panel down.
+- **The Connect Claude page is now opt-in** — `tabs: [connectTab()]`, which also restores the FAB
+  shortcut. It is the worked example of the API.
+- **An in-panel Activity Monitor** — status dot (idle/working/error), collapsible session summary,
+  micro-stats, tool chips that filter the feed, and a live feed that pauses as you scroll back. With
+  nothing connected it explains rather than erroring.
+- **A public activity seam** — `trackActivity()`, `setActivityStatus()`, `clearActivity()`.
+  Loupe's own operations feed the same stream.
+- **The running package version in the UI** — Home footer and settings menu (which also shows
+  server/offline mode).
+- **A project manager** — link the page to a repository from a host-supplied searchable list, and
+  add/validate/remove environment URLs. Scope chips now carry this-page and project counts.
+
+### Changed
+- The sidebar is `Home · Comments · Activity` plus whatever the host registers; the guided tour is
+  five steps.
+
+### Fixed
+- A host tab reporting an event during build hit the Activity view before its markup existed and was
+  replaced by an error card; the monitor now keeps early events and paints them when it is built.
+- The project popover anchored to the panel instead of its row, rendering below the viewport.
+
 ## [0.10.13] — 2026-10-02
 
 ### Added
