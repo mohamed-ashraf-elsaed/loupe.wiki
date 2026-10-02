@@ -8,6 +8,18 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.9.2] — 2026-10-02
+
+### Fixed
+- **The widget is usable by touch.** Inspect, Region and Record listened for
+  `mousemove`/`mousedown`/`mouseup` — which a touch drag never fires — so on a phone a
+  region could not be drawn and Inspect gave no highlight to aim with. The selection layer
+  now uses **Pointer Events** (mouse, touch and pen); the page cannot scroll mid-drag
+  (`touch-action: none` only while a drag-select tool is active); and Inspect highlights on
+  **finger-down**, since touch has no hover.
+- **Record is hidden where `getDisplayMedia` is unavailable** (e.g. iOS Safari) instead of
+  being a button that can never work.
+
 ## [0.9.1] — 2026-10-01
 
 ### Fixed
