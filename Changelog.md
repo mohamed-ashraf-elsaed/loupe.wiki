@@ -8,6 +8,29 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.0] — 2026-10-02
+
+### Added
+- **A touch-first capture flow.** On a phone the Region tool captures the **visible
+  viewport** in one tap and opens the composer with the screenshot already attached —
+  scroll to what you mean first, then tap Region.
+- The composer is a **bottom sheet** on small screens (full width, thumb-reachable,
+  scrollable when the keyboard is up).
+
+### Fixed
+- **The composer no longer steals focus on touch** (no keyboard over the page).
+- **Region/Record no longer lock page scrolling** (`touch-action: none` removed).
+- **Record is not offered on touch** — no `getDisplayMedia` on iOS Safari, and no pointer
+  to drag a selection box.
+
+## [0.9.3] — 2026-10-02
+
+### Fixed
+- **Laravel: `config('loupe.user_resolver')` may be a class-string.** A Closure cannot be
+  serialized, so `php artisan config:cache` failed ("the value at loupe.user_resolver is
+  non-serializable") — and since config:cache boots the providers before serializing, a
+  Closure injected at runtime broke it too, leaving the app with no config cache.
+
 ## [0.9.2] — 2026-10-02
 
 ### Fixed
