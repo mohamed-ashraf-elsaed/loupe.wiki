@@ -8,6 +8,15 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.1] — 2026-10-02
+
+### Fixed
+- **Record works on a phone again.** 0.10.0 hid the tool on every coarse pointer: right
+  for iOS Safari (no `getDisplayMedia` at all), wrong for **Android Chrome**, which can
+  capture the screen. Record is now offered wherever `getDisplayMedia` exists; on touch,
+  tapping it records the **whole screen** (no box to drag), the tap-to-**Stop** pill ends
+  it, and the composer opens with the video attached.
+
 ## [0.10.0] — 2026-10-02
 
 ### Added
