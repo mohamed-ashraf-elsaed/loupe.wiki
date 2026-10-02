@@ -17,6 +17,24 @@ below are the headline releases.
 - **Markers can be hidden without discarding them.** The new quick action hides every pin on the page and remembers the choice in `loupe:dock` beside the rest of the panel state, so a reporter can read the page with the pins out of the way.
 - **The primary FAB expands the quick actions** rather than opening the panel directly; opening the panel is a quick action (`Pin comment` or `Note`), or `Connect Claude` to land straight on the MCP setup page. The panel itself is unchanged.
 
+## [0.10.7] — 2026-10-02
+
+### Changed
+- **Laravel: the package supports PHP 8.2+ (was 8.4+).** The constraint was `^8.4` with only
+  8.4 in CI, which locked out most real apps. Laravel 11/12 need PHP ^8.2 (13 needs ^8.3) and
+  there is no 8.4-only syntax in the package, so the floor is now `^8.2` — and the CI matrix
+  tests it: 8.2 · Laravel 11/12, 8.3 · 11/12/13, 8.4 · 11/12/13.
+
+### Added
+- **`loupe:install` says when the app has nobody to sign in.** Laravel 11+ ships no auth
+  scaffolding and Loupe only shows the widget to an authenticated user, so a fresh install
+  looked broken with no explanation. The installer warns, and the README states the
+  prerequisite up front.
+- **A stranger test in CI** (`packages/laravel/bin/stranger-test.sh`): creates a brand-new
+  Laravel app, installs the working tree, wires it up per the docs, and asserts the widget
+  renders for a signed-in user but not for a guest, the dashboard never 5xxs, the versioned
+  SDK downloads, and a comment posts and lists back.
+
 ## [0.10.5] — 2026-10-02
 
 ### Fixed
