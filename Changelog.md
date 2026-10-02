@@ -8,6 +8,28 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.13] — 2026-10-02
+
+### Added
+- **A minimize bar.** The header's minimize button collapses the panel to a one-line context strip
+  (`3 open on this page`) that restores on click.
+- **A dock-position menu.** One button opening a 2x2 grid of the four layouts — left, bottom, right,
+  float — with the active layout marked.
+- **Accent colours.** Five presets (indigo, violet, teal, amber, rose) applied as an inline
+  `--accent` custom property, so they follow dark/light.
+- **A settings dropdown** — accents, visibility switches for **hover hints**, **markers** and
+  **page paths**, and *Restart tour*.
+- **A guided spotlight tour**, four steps, run once on first open, skippable and replayable. The
+  spotlight is a `box-shadow` cut-out over a click-through overlay, so it never traps anyone.
+- **Contextual hint cards**, one per view, shown once and dismissible, with a *Turn off hints* link
+  that silences the whole help layer.
+
+### Fixed
+- **A malformed stored anchor no longer takes the panel down.** `resolveAnchor` reads `attrs`,
+  `rect` and `viewport` off the anchor; a row written by an older client (or by hand) can be missing
+  them, and `Object.keys(undefined)` threw — aborting `start()` entirely (no pins, no list, no tour).
+  The scorer now defaults those fields and a failing anchor is isolated to its own comment.
+
 ## [0.10.12] — 2026-10-02
 
 ### Added

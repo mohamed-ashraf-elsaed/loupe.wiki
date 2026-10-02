@@ -12,7 +12,9 @@ Everything Loupe does, at a glance.
 ## Control
 - **Dockable, DevTools-style panel** — one control (header + tools + comment list) that docks to the **left**, **right**, or **bottom** edge, or **floats** as a movable, resizable window. Docked edges push the host page over so the panel never covers content.
 - **Quick-action FAB cluster** — when the panel is closed it collapses to the `◎` button, which carries the live comment count and expands four quick actions: **Pin comment**, **Note**, **Markers** (hide or show every pin on the page, remembered) and **Connect Claude**.
-- **Three-page sidebar** (Home · Comments · Connect Claude; Home carries the stat tiles, scope switch and recent feedback) — a **Comments** page (tools + list + "Integrates with" row) and a **Connect Claude** page (MCP setup steps + config), on both the widget dock and the dashboard.
+- **Three-page sidebar** (Home · Comments · Connect Claude; Home carries the stat tiles, scope switch and recent feedback)
+- **Panel shell** — position menu (left/bottom/right/float), five accent colours, a settings dropdown (hover hints / markers / page paths), and a minimize bar
+- **Guided tour + contextual hint cards** — a four-step spotlight tour shown once and replayable, plus one dismissible hint per view — a **Comments** page (tools + list + "Integrates with" row) and a **Connect Claude** page (MCP setup steps + config), on both the widget dock and the dashboard.
 - **Light / dark theme** — toggle in the header; dark by default. Position, theme, marker visibility, and open state persist.
 - **Mobile bottom sheet** — on viewports ≤ 640px the panel becomes a bottom sheet, shrinking to a header+tools bar while a tool is active so the page stays tappable.
 - **Free-region + free notes** — drag a free-size box to screenshot an area, or drop a page-level note anywhere (no element, no screenshot).
