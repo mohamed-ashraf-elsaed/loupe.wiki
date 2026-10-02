@@ -8,6 +8,25 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.24] — 2026-10-02
+
+### Added
+- **Reactions** — emoji on a reply, with counts and per-user state. The database primary key *is* the
+  toggle invariant: reacting twice cannot create two rows, so a count can never drift. The toggle is
+  idempotent in both directions, because a flaky network resends.
+- **Multiplayer presence** — see who else has this page open, as an avatar cluster in the panel header.
+  Liveness is a heartbeat, not a flag: a closed tab sends no goodbye, so silence past 20 s means gone.
+  Hidden entirely when no bridge is configured.
+
+### Fixed
+- **`auth.projectKey` was `undefined` on every route that took its project from the authenticated
+  request** — a 500 on write, a silent empty list on read. Present since **v0.10.20**: registering and
+  reading back a working branch, listing and deleting repo URL patterns, and the preview lookup all
+  failed. Route-level tests now cover these endpoints and a source scan fails on the exact line.
+- Deleting a repo URL never matched — the route passed a pattern where the store matches an id.
+- Mentions were parsed but never wired to the message endpoint, so `mentions`/`unknownMentions` never
+  came back over HTTP.
+
 ## [0.10.23] — 2026-10-02
 
 ### Added
