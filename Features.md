@@ -25,7 +25,7 @@ Everything Loupe does, at a glance.
 ## Storage & triage
 - **Postgres-backed** — PGlite locally, hosted Postgres via `DATABASE_URL`.
 - **Object storage** — screenshots stored as URLs (S3-ready), not base64.
-- **Kanban dashboard** — open / in progress / done, page filter, screenshot/video thumbnails, live refresh, and **Claude's proposed fix** (modified HTML/CSS as code + a live before/after preview).
+- **Five-stage board** — Queue → To Do → In Progress → In Review → Resolved, page filter, screenshot/video thumbnails, live refresh, and **Claude's proposed fix** (modified HTML/CSS as code + a live before/after preview).
 
 ## Security
 - **Per-project secrets + HMAC identity** — writes require a server-signed user HMAC; the dashboard/MCP use an admin key. See [Authentication](Authentication).

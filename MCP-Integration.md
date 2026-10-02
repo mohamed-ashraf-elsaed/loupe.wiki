@@ -28,7 +28,7 @@ Code can act on directly — with the full context needed to make the change.
 | `list_comments(status?, url?)` | The backlog — open feedback as tasks |
 | `get_comment(id)` | Full context: request, page, target element HTML, computed styles, the **screenshot as an image**, and any screen-recording URL |
 | `propose_change(id, html, css?, notes?)` | Write the **modified HTML/CSS** back onto the comment — the dashboard renders it as code + a live before/after preview for the dev team |
-| `update_status(id, status)` | Mark `in_progress` / `done` — closes the loop back to the PM |
+| `update_status(id, status)` | Move along the board: `queue` → `todo` → `in_progress` → `in_review` → `resolved`. Move to `in_review` when a change is ready — only a person resolves. |
 
 ## The workflow
 
