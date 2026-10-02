@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.9] — 2026-10-02
+
+### Added
+- **Priorities and change types on every comment.** A comment now carries a **priority**
+  (critical → low, default medium) and a **change type** (frontend / backend / api / other, default
+  other). The reporter picks both in the widget composer; the board shows them as chips and
+  re-triages straight from the card. `COMMENT_PRIORITIES` / `PRIORITY_RANK` / `CHANGE_TYPES` and the
+  `normalize*` helpers in `@loupekit/shared` are the one source of truth, mirrored in Laravel by
+  `Loupekit\Loupe\Support\Triage`.
+- **Filter and sort by them.** The board gains Priority and Type filters and a "Priority" sort
+  (most urgent first), and both MCP servers report both fields per comment and accept them as
+  filters — so an agent can start with what actually matters.
+
+### Changed
+- **Existing rows need no backfill.** A comment written before this release has no triage
+  metadata; every read path defaults it to **Medium · Other**, and an unrecognised value is coerced
+  the same way instead of being stored raw.
+
 ## [0.10.8] — 2026-10-02
 
 ### Added
