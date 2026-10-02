@@ -8,15 +8,6 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
-## [0.10.6] — 2026-10-02
-
-### Added
-- **The collapsed widget is a quick-action FAB cluster** (`@loupekit/sdk`). The single launcher button is replaced by a primary brand button carrying the live comment count, plus four quick actions — **Pin comment**, **Note**, **Markers** and **Connect Claude** — each with a hover label, a chevron that flips on expand, and a staggered reveal that is switched off under `prefers-reduced-motion`.
-
-### Changed
-- **Markers can be hidden without discarding them.** The new quick action hides every pin on the page and remembers the choice in `loupe:dock` beside the rest of the panel state, so a reporter can read the page with the pins out of the way.
-- **The primary FAB expands the quick actions** rather than opening the panel directly; opening the panel is a quick action (`Pin comment` or `Note`), or `Connect Claude` to land straight on the MCP setup page. The panel itself is unchanged.
-
 ## [0.10.7] — 2026-10-02
 
 ### Changed
@@ -34,6 +25,15 @@ below are the headline releases.
   Laravel app, installs the working tree, wires it up per the docs, and asserts the widget
   renders for a signed-in user but not for a guest, the dashboard never 5xxs, the versioned
   SDK downloads, and a comment posts and lists back.
+
+## [0.10.6] — 2026-10-02
+
+### Added
+- **The collapsed widget is a quick-action FAB cluster** (`@loupekit/sdk`). The single launcher button is replaced by a primary brand button carrying the live comment count, plus four quick actions — **Pin comment**, **Note**, **Markers** and **Connect Claude** — each with a hover label, a chevron that flips on expand, and a staggered reveal that is switched off under `prefers-reduced-motion`.
+
+### Changed
+- **Markers can be hidden without discarding them.** The new quick action hides every pin on the page and remembers the choice in `loupe:dock` beside the rest of the panel state, so a reporter can read the page with the pins out of the way.
+- **The primary FAB expands the quick actions** rather than opening the panel directly; opening the panel is a quick action (`Pin comment` or `Note`), or `Connect Claude` to land straight on the MCP setup page. The panel itself is unchanged.
 
 ## [0.10.5] — 2026-10-02
 
