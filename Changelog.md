@@ -8,6 +8,21 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.19] — 2026-10-02
+
+### Added
+- **The workspace source mapper** — an element maps to ranked `file:line` candidates instead of raw
+  HTML. Weights (id 0.85, aria-label 0.8, text 0.7, class 0.5) with boosts for component filenames,
+  view files, `src/` paths, agreeing signals and repeated matches. Utility classes are filtered before
+  searching; build output is skipped by directory **and** by shape (a line over 1500 chars means
+  generated, wherever it sits).
+- **Four element-context MCP tools** — `get_latest_selection`, `get_selection_history`,
+  `get_element_context`, `find_source_for_selection` — each taking a live selection or a `thread_id`,
+  with a ready-made edit prompt that pins the diff and asks the agent to justify its file choice.
+
+### Fixed
+- A flaky SDK test slept 10ms then read localStorage; it now waits for the row to exist.
+
 ## [0.10.18] — 2026-10-02
 
 ### Fixed
