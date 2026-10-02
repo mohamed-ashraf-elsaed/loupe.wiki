@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.21] — 2026-10-02
+
+### Added
+- **One PR per repo, not one per fix.** A repo keeps one working branch; each fix is a commit on it and
+  the PR body keeps a table of every fix with its commit. A merged or closed PR means the next fix
+  starts a fresh branch. The table grows against a fixed sentinel so a formatting change cannot lose a
+  row, and a revision always gets its own `revision-*` branch.
+- **Thread handoff tools** — `mark_thread_addressed` (moves to In Review, **no status parameter**, so it
+  cannot resolve), `add_thread_message`, `get_thread_conversation`.
+- **Threads are conversations** — replies with authors typed user/agent/guest; the comment body is
+  message #1 with nothing to migrate. Revised threads show an **Iteration N** chip naming the parent.
+
+### Fixed
+- A fix could be committed to the branch of a merged PR (the stale branch set the outcome but not the
+  branch decision).
+- `GitHubError` used a constructor parameter property, crashing the MCP server at import — the second
+  time. Now guarded by a test that scans every source file for the pattern.
+
 ## [0.10.20] — 2026-10-02
 
 ### Added
