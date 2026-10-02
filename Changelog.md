@@ -8,6 +8,29 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.16] — 2026-10-02
+
+### Added
+- **Generate a change and iterate on it.** `init({ generate })` adds a Generate pane: a sandboxed
+  preview, an opacity slider comparing it against the original, undo, prev/next iteration history
+  and a refine/revise input. `iteration.ts` in `@loupekit/shared` is the pure history behind it.
+- **Local-AI configuration** — endpoint + model in the project manager, with a real connection check
+  against an OpenAI-compatible `/v1/models`.
+- **An access gate** — without a generator the pane offers *Request access to generate* through
+  `init({ onRequestAccess })`.
+- **Consent-gated agent navigation.** `requestNavigation(url)` shows who wants to go where and why,
+  and nothing navigates without an explicit grant; `javascript:`/`file:` are refused; decisions are
+  kept.
+- **Dictation** in the composer where `SpeechRecognition` exists, and **extension context menus**
+  (page / selection / image / video / audio / link / editable) plus show-hide per site.
+
+### Fixed
+- The preview plane collapsed to two pixels on threads without a screenshot.
+- A generated fragment rendered as a dark box — the plane gives it a white surface now.
+
+### Not in this release
+- Notifications (#64) — they need the bridge daemon (#11) to have something to notify about.
+
 ## [0.10.15] — 2026-10-02
 
 ### Added

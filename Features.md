@@ -14,6 +14,8 @@ Everything Loupe does, at a glance.
 - **Quick-action FAB cluster** — when the panel is closed it collapses to the `◎` button, which carries the live comment count and expands four quick actions: **Pin comment**, **Note**, **Markers** (hide or show every pin on the page, remembered) and **Connect Claude**.
 - **Sidebar** (Home · Comments · Activity by default, plus host tabs registered via `init({ tabs })`; `connectTab()` ships the Claude/MCP page as an opt-in tab)
 - **Thread lifecycle & review** — lifecycle chips (Sent → In PR → Review preview → Reviewed), PR links, a checks meter, a review banner with Approve/Add comment, and an origin compare of the request against Claude's proposal
+- **Generate + iterate** — a sandboxed preview plane, opacity comparison, undo and iteration history behind `init({ generate })`, with local-AI endpoint/model configuration
+- **Consent-gated agent navigation** — `requestNavigation()` asks; nothing navigates without an explicit grant
 - **Activity Monitor** — status dot, session summary, tool chips and a live feed fed by `trackActivity()`
 - **Project manager** — link the page to a repo from a searchable host list, manage environment URLs; scope chips carry counts (Home · Comments · Connect Claude; Home carries the stat tiles, scope switch and recent feedback)
 - **Panel shell** — position menu (left/bottom/right/float), five accent colours, a settings dropdown (hover hints / markers / page paths), and a minimize bar
