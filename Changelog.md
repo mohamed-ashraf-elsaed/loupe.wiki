@@ -8,6 +8,20 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.10] — 2026-10-02
+
+### Added
+- **Branch-aware threads.** A comment now records the **repo** and **branch** it was filed against.
+  The widget takes both from `init({ repo, branch })`, the API and dashboard store and filter them,
+  and both MCP servers report them per item and accept them as filters.
+- **Filtering moves into SQL.** `GET /v1/comments` (and the matching Laravel route) now accept
+  `repo`, `branch`, `status`, `priority`, `changeType`, `kind` and `q` — so a board with thousands of
+  rows never ships them all to the client. A stage filter still matches the legacy `open` / `done`
+  rows.
+- **Saved views.** The board gains Repo and Branch filters plus a view switcher — **All feedback**,
+  **Needs you (In Review)**, **Critical only**, **Not linked to a repo** — remembered in
+  `localStorage` and reflected in the URL (`?view=…`), so a filtered board is shareable as a link.
+
 ## [0.10.9] — 2026-10-02
 
 ### Added
