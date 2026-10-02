@@ -8,6 +8,22 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.22] — 2026-10-02
+
+### Added
+- **The conversation is in the panel.** Expanding a thread shows its replies, a reply box, an activity
+  timeline and copy actions. An agent's reply carries a left accent bar and an agent tag.
+- **Optimistic replies** that keep a failed message on screen with a Retry — losing what someone typed is
+  worse than showing a failed row. Typing never re-renders, so the caret never jumps.
+- **An activity timeline** built from the thread's own state (captured → replied → change ready → PR →
+  preview → waiting on a human → resolved), so it cannot drift, with skipped steps absent.
+- **Copy thread text / images** — the text leads with the element selector.
+- **Participants** recorded on write with the thread's author folded in on read.
+
+### Fixed
+- The offline adapter's comment-key scan matched `loupe:msgs:*`, so update/remove would have looked for a
+  comment id among a thread's replies.
+
 ## [0.10.21] — 2026-10-02
 
 ### Added
