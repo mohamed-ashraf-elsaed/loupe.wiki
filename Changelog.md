@@ -8,6 +8,22 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.12] — 2026-10-02
+
+### Added
+- **The panel opens on a Home overview.** The widget's sidebar is now three pages — **Home · Comments ·
+  Connect Claude** — and it leads with Home: four stat tiles (**Open**, **Needs you** (`in_review`),
+  **Resolved**, **Stale** = open over a week) that each narrow the list, a this-page ↔ whole-project
+  **scope switch**, a one-click **Pin feedback**, and the most recent feedback.
+- **The project scope is a timeline.** **All** lists the whole project's feedback, newest first and
+  **grouped by day** (`Today`, `Yesterday`, …), with a repo filter once more than one repo is in play.
+- **`StorageAdapter.listAll()`** — every comment in a project, across pages (HTTP and offline).
+
+### Fixed
+- **Offline mode could not update or delete a comment once the panel had saved state.**
+  `LocalStorageAdapter` treated every `loupe:` key as a comment list, but `loupe:dock` holds panel
+  state as an object, so `.findIndex` threw. It now skips that key and tolerates non-array values.
+
 ## [0.10.11] — 2026-10-02
 
 ### Added
