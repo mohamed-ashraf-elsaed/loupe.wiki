@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.11] — 2026-10-02
+
+### Added
+- **The card leads with the captured pixels.** A card now opens with its screenshot (or a recording's
+  poster frame) above the text. The screenshot is not repeated on expand — expanding reveals the
+  recording player and any attachments.
+- **Copy for agent.** Every card has a one-click brief — stage, priority, change type, repo/branch,
+  page, target selector, the element HTML and its computed styles — the same context MCP's
+  `get_comment` returns, as pasteable Markdown.
+- **Compact density.** A header toggle trades the media strip and padding for scanability on a long
+  board; the choice persists.
+- **A loading state.** The board says _Loading feedback…_ on first paint instead of showing an empty
+  board.
+
+### Changed
+- **A card is a keyboard-reachable disclosure** — focusable, `role="button"`, `aria-expanded`, and
+  `Enter` / `Space` to expand. Each card shows its repo/branch as a chip when it has one.
+
 ## [0.10.10] — 2026-10-02
 
 ### Added
