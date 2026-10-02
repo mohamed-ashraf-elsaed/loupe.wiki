@@ -8,6 +8,25 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.4] — 2026-10-02
+
+### Fixed
+- **An iPhone screen recording reaches the ticket as a playable video.** The blob MIME maps
+  knew png/jpeg/webp/gif/webm/mp4 but not `video/quicktime` — what iOS hands a file picker
+  for a screen recording — and unmapped values fall back to `png`, so the clip arrived as a
+  broken image. `video/quicktime`, `image/heic` and `image/heif` are now mapped (Laravel
+  package and Node server).
+
+## [0.10.3] — 2026-10-02
+
+### Fixed
+- **The Camera tool is gone.** It opened the phone's camera, so the clip filmed the room
+  instead of the screen. It was added on the belief that `getDisplayMedia` was an iOS gap;
+  it is not — **no mobile browser supports it**, so in-page screen recording is
+  desktop-only. Record is now offered only where the API genuinely exists (desktop), and on
+  a phone the **Video** tool opens the picker for a clip the phone's own screen recorder
+  produced — with no `capture` attribute, which was what forced the camera open.
+
 ## [0.10.2] — 2026-10-02
 
 ### Fixed
