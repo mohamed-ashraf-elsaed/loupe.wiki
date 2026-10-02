@@ -8,6 +8,32 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.15] — 2026-10-02
+
+### Added
+- **A thread's change has a lifecycle.** `Comment.pr` records the pull request carrying a fix
+  (`number`, `url`, `state`, `checksPassed`, `checksTotal`) and `lifecycle()` turns that plus the
+  stage into one chip: **Sent to agent → In PR → Review preview → Reviewed**. A thread with nothing
+  attached wears no badge.
+- **PR chips and a checks meter** on every card — the number is a monospace chip linking out, and the
+  meter's bar reflects the fraction, not just the count.
+- **A review banner.** Threads in In Review lead with *Waiting on your review* plus **Approve** and
+  **Add comment**. Approving resolves the thread and logs to the Activity feed: an agent moves work to
+  In Review, only a human closes it.
+- **An origin compare.** *Show original* puts the original request (text + element HTML) beside
+  Claude's proposal (notes + HTML + CSS).
+- **A review strip** above the list counting what is waiting, with a button to filter to it.
+- **`pr` stored end to end** — additive columns on the server and in the Laravel package, accepted on
+  create and PATCH. A non-object `pr` is dropped rather than stored.
+
+### Fixed
+- A card's header row overflowed once it carried a lifecycle chip and a PR chip; it now wraps, and the
+  "element moved/removed" badge is "moved" with the full wording on hover.
+- A resolved thread no longer wears two green pills saying the same thing.
+
+### Not in this release
+- The Team tab and access requests from #61 — those need the workspaces model (0.17) and auth (0.18).
+
 ## [0.10.14] — 2026-10-02
 
 ### Added
