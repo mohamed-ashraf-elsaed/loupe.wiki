@@ -8,6 +8,23 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.2] — 2026-10-02
+
+### Fixed
+- **A phone in "Request Desktop Site" mode is recognised as touch again.** Detection keyed
+  off `(pointer: coarse)` alone and a desktop-mode phone reports a **fine** pointer, so
+  those users got the mouse path: a focus-grabbing composer (keyboard over the page) and a
+  drag-select that fought the page scroll. It now also accepts `(hover: none)` and a
+  touch-capable screen (`maxTouchPoints` / `ontouchstart`).
+- **Video on iOS, via the camera.** Every iOS browser is WebKit, which has no
+  `getDisplayMedia` — screen recording is impossible there, so the tool was hidden and iOS
+  had no video at all. Touch devices without it now get a **Camera** tool: one tap opens
+  the phone's recorder and the clip is attached to the composer.
+
+### Added
+- Every comment records `viewport.{v, touch, coarse, gdm}` — the SDK build that produced it
+  and what the browser could do, so a "still broken" report can be checked against facts.
+
 ## [0.10.1] — 2026-10-02
 
 ### Fixed
