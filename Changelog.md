@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.20] — 2026-10-02
+
+### Added
+- **A GitHub client** — commits a multi-file fix as **one atomic commit** (blob → tree → commit → ref,
+  not one commit per file) and opens pull requests. Token from `GITHUB_TOKEN`/`GH_TOKEN` or
+  `gh auth token`; placeholders like `<your token>` are detected rather than sent; the token is never
+  logged and errors are redacted.
+- **Working branches** — which branch accumulates a repo's fixes, with a running fix count, its PR and
+  its preview URL; plus **per-repo URL patterns** (`*` in a segment, `**` across). A preview lookup
+  probes a reported URL, the registered patterns and the GitHub Pages `pr-preview/pr-N` convention,
+  answering **"not ready"** rather than guessing. A **Preview** link appears in the panel only once a
+  URL is known.
+
+### Fixed
+- A test replaced the whole `window.location` object, blanking `pathname` for every later test.
+- Server deletes reported as misses (`rowCount` is not populated by the embedded driver).
+- A nullable status written into a NOT NULL column, so a plain update could reset a merged branch.
+
 ## [0.10.19] — 2026-10-02
 
 ### Added
