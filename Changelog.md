@@ -8,6 +8,23 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.27] — 2026-10-02
+
+### Added
+- **Companion panel** — a Chat page with a gather tray (several elements/screenshots into one message,
+  reorderable, excludable), Web Speech dictation, and an unread badge that only appears when you are
+  looking elsewhere.
+- **Activity dashboard** at `/monitor`, served by the bridge: live timeline, sessions, tool-usage bars,
+  files touched and a failure count. Self-contained and read-only.
+- **Desktop notifications**, best-effort per platform, with no shell and AppleScript escaping.
+
+### Fixed
+- **Every SSE stream was silently dead.** The bridge names its events (`event: <type>`), so clients on
+  `onmessage` — which only receives unnamed events — got nothing. v0.10.25's live thread refresh and
+  v0.10.26's companion reply push never worked; the poll masked the second. Fixed in all three clients,
+  and the test fakes now behave like a real EventSource.
+- The Chat view had no padding, so the composer sat flush against the panel edge.
+
 ## [0.10.26] — 2026-10-02
 
 ### Added
