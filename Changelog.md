@@ -8,6 +8,23 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.28] — 2026-10-02
+
+### Added
+- **Integration framework** — one lifecycle for every provider (connect → test → map), AES-256-GCM
+  credentials at rest that are never returned by the API, a connection-test contract returning identity
+  and targets, and delivery with bounded retries and a full delivery log.
+- **Slack and Telegram** — four lifecycle events each (created, agent working, PR created, resolved) plus
+  agent replies, posted to mapped channels/chats.
+- **The Integrations page** in the dashboard: a card per provider with Connect / Test / Disconnect, field
+  hints, and a repo → destination mapping table.
+
+### Fixed
+- **The dashboard could not load in a browser at all** — its bundle kept a bare `@loupekit/shared` import
+  the browser refuses to resolve. `dist` is gitignored, so every fresh clone hit this.
+- Two CSS blocks and a check that had silently not applied because the check tested the string being
+  built rather than the file on disk.
+
 ## [0.10.27] — 2026-10-02
 
 ### Added
