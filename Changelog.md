@@ -8,6 +8,21 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.25] — 2026-10-02
+
+### Added
+- **Per-message attachments** — a reply can carry its own images and video, uploaded through the same
+  blob pipeline as the comment and rendered inline beneath it.
+- **Soft delete** — retracting a reply marks it rather than erasing it, so the thread's history stays
+  auditable while a reader still never sees it. Retracting twice is a no-op, not an error.
+- **Thread-update events** — new replies and retractions are relayed over the agent bridge, so an open
+  conversation updates itself. Env-gated on `LOUPE_BRIDGE_URL` and best-effort.
+
+### Fixed
+- **Reactions never loaded from the server** — the client asked for an endpoint that did not exist, so
+  every reaction pill would have been missing against a real backend.
+- A 4 s probe timeout was aborted after settling, leaving a stray `AbortError` on the console.
+
 ## [0.10.24] — 2026-10-02
 
 ### Added
