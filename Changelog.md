@@ -8,6 +8,24 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.10.26] — 2026-10-02
+
+### Added
+- **Companion chat** — send a message to the agent mid-task; every pending message is prepended to the
+  next tool result, so it cannot be missed and the original result is kept beneath it. Delivery is
+  exactly once: `take()`/`ack()`/`requeue()`, and a tool that throws does not consume a message.
+- **Agent instrumentation** — an opt-in, idempotent Claude Code hooks installer (backed up, atomic,
+  never touching another tool's hooks, refusing an unparseable file), a bounded event store, and sessions
+  folded from the events.
+- **The hook script cannot get in the way** — 1.2 s timeout, never throws, always exits 0, and writes
+  nothing to stdout, because Claude Code interprets hook stdout.
+
+### Notes
+- Twelve existing tools now register through one `registerTool` chokepoint, so the companion wrapper is
+  applied in one place rather than remembered at each call site.
+- The bridge publishes its port in `~/.loupe/bridge.json`, since it binds an ephemeral one and the hook
+  runs as a separate process.
+
 ## [0.10.25] — 2026-10-02
 
 ### Added
