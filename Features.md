@@ -11,7 +11,8 @@ Everything Loupe does, at a glance.
 
 ## Control
 - **Dockable, DevTools-style panel** — one control (header + tools + comment list) that docks to the **left**, **right**, or **bottom** edge, or **floats** as a movable, resizable window. Docked edges push the host page over so the panel never covers content.
-- **Quick-action FAB cluster** — when the panel is closed it collapses to the `◎` button, which carries the live comment count and expands four quick actions: **Pin comment**, **Note**, **Markers** (hide or show every pin on the page, remembered) and **Connect Claude**.
+- **Draggable launcher with quick actions** — when the panel is closed it collapses to the `◎` button, which carries the live comment count. One tap reopens the panel; the chevron beside it expands the quick actions: **Pin comment**, **Note**, **Markers** (hide or show every pin on the page, remembered) and **Hide launcher**. Drag it anywhere (the spot persists; reset from Settings), and hide or restore it with `Alt+Shift+L` or `hideLauncher()` / `showLauncher()`.
+- **Who and when** — every thread shows its author and an absolute timestamp rendered in `init({ timeZone, locale })`, so one team reads one clock. The Home footer shows the bundle version and flags it when the host's `packageVersion` differs (the Laravel package passes Composer's record automatically).
 - **Sidebar** (Home · Comments · Activity by default, plus host tabs registered via `init({ tabs })`; `connectTab()` ships the Claude/MCP page as an opt-in tab)
 - **Thread lifecycle & review** — lifecycle chips (Sent → In PR → Review preview → Reviewed), PR links, a checks meter, a review banner with Approve/Add comment, and an origin compare of the request against Claude's proposal
 - **Generate + iterate** — a sandboxed preview plane, opacity comparison, undo and iteration history behind `init({ generate })`, with local-AI endpoint/model configuration

@@ -8,6 +8,21 @@ Loupe follows [Semantic Versioning](https://semver.org) and ships via
 repo's [`CHANGELOG.md`](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/CHANGELOG.md);
 below are the headline releases.
 
+## [0.11.0] — 2026-10-04
+
+### Added
+- **Hide the launcher** — from a quick action, the Settings menu, `Alt+Shift+L`, or
+  `hideLauncher()` / `showLauncher()`. Persisted, with a toast that says how to bring it back.
+- **Drag the launcher anywhere** — clamped to the viewport, anchored to the nearest edges,
+  remembered across reloads, reset from the Settings menu.
+- **Who raised it, and when** — every thread shows its author and an absolute timestamp rendered in
+  `init({ timeZone, locale })`. Laravel: `LOUPE_TIMEZONE` / `LOUPE_LOCALE`, defaulting to `app.timezone`.
+- **Version check** — `Loupe.version` is the bundle's; `init({ packageVersion })` is the host package's.
+  A mismatch is flagged in the Home footer and the Settings menu. Laravel passes Composer's record automatically.
+
+### Changed
+- **One tap opens the panel.** The quick actions moved behind a small chevron beside the launcher.
+
 ## [0.10.28] — 2026-10-02
 
 ### Added
