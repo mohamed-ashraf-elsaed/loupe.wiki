@@ -24,14 +24,11 @@ Then, as you need them:
 
 ## Packages
 
-> [!NOTE]
-> On npm, the `latest` tag of `@loupekit/sdk`, `@loupekit/shared` and `@loupekit/mcp` points at 0.13.1, so a bare `npm i` installs 0.13.1. To install the version this wiki covers, add `@0.14.0`, as the commands below do.
-
 | Package | What it is | How to get it |
 |---|---|---|
-| `@loupekit/sdk` | The embeddable browser widget | `npm i @loupekit/sdk@0.14.0`. See [Install the SDK from npm](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/install-npm.md). |
-| `@loupekit/shared` | Shared TypeScript types and helpers | `npm i @loupekit/shared@0.14.0` |
-| `@loupekit/mcp` | MCP server that gives an AI agent access to comments | Your MCP client starts it with `npx`. See [Connect MCP clients](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/connect-mcp-clients.md). The published package fails at start with `ERR_MODULE_NOT_FOUND`; that guide shows how to run it from a clone instead. |
+| `@loupekit/sdk` | The embeddable browser widget | `npm i @loupekit/sdk`. See [Install the SDK from npm](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/install-npm.md). |
+| `@loupekit/shared` | Shared TypeScript types and helpers | `npm i @loupekit/shared` |
+| `@loupekit/mcp` | MCP server that gives an AI agent access to comments | Your MCP client starts it with `npx`. See [Connect MCP clients](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/connect-mcp-clients.md). |
 | `loupekit/laravel` | Laravel package: comments in your own database, access gates, dashboard, MCP | `composer require loupekit/laravel`. See [Laravel](Laravel). |
 | `@loupekit/server` | Comment API on Postgres (embedded PGlite by default, or your own Postgres) that also serves the dashboard and demo | Repository only (not on npm). See [Run the local server and dashboard](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/run-local-server.md). |
 | `@loupekit/dashboard` | Triage board with one column per stage of a comment | Repository only (private package). The server serves it at `/dashboard/`. |

@@ -1,8 +1,6 @@
 # FAQ
 
-Short answers about Loupe 0.14.0. Each answer links to the full page in the repository documentation. If something is broken, go straight to [Troubleshoot Loupe](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/troubleshooting.md).
-
-On npm, the `latest` tag of `@loupekit/sdk`, `@loupekit/shared` and `@loupekit/mcp` still points at 0.13.1. A plain `npm install @loupekit/sdk` installs 0.13.1. To get 0.14.0, pin the version, for example `npm install @loupekit/sdk@0.14.0`.
+Short answers about Loupe 0.14.1. Each answer links to the full page in the repository documentation. If something is broken, go straight to [Troubleshoot Loupe](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/troubleshooting.md).
 
 ## Is Loupe free?
 
@@ -47,13 +45,13 @@ For React (`useEffect`) and Vue 3 (`onMounted`) examples, see [Install Loupe wit
 
 Any MCP (Model Context Protocol, a standard way for AI agents to call external tools) client that can start a stdio server. A stdio server runs as a child process of the client and talks to it over standard input and output. Claude Code (Anthropic's command-line coding agent) and other stdio clients use the same command and environment variables.
 
-> **Known issue:** in 0.13.1 and 0.14.0, the published `@loupekit/mcp` package fails to start with `ERR_MODULE_NOT_FOUND`. This affects both the default `npx -y @loupekit/mcp`, which resolves to 0.13.1, and the pinned `npx -y @loupekit/mcp@0.14.0`. Run the server from source instead; see [Known issues in 0.14.0](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/troubleshooting.md#known-issues-in-0140).
+> **Note:** Fixed in 0.14.1. In 0.13.1 and 0.14.0, the published `@loupekit/mcp` package fails to start with `ERR_MODULE_NOT_FOUND`. Use 0.14.1 or later with `npx -y @loupekit/mcp`; on 0.14.0, run the server from a clone, as [Connect MCP clients](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/connect-mcp-clients.md#procedure-a-connect-the-node-server-to-claude-code) describes.
 
 There are two MCP servers, with different tool sets:
 
 | Server | Tools | Start it with |
 |---|---|---|
-| `@loupekit/mcp` (Node) | 19 tools: the comment tools (`list_comments`, `get_comment`, `update_status`, `propose_change`) plus selection, element-context, source-lookup, thread, activity, companion-chat, dashboard, hook-install and pull-request tools. See the [MCP reference](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/mcp.md) for the full list. | From source in 0.14.0 (see the known issue above). |
+| `@loupekit/mcp` (Node) | 19 tools: the comment tools (`list_comments`, `get_comment`, `update_status`, `propose_change`) plus selection, element-context, source-lookup, thread, activity, companion-chat, dashboard, hook-install and pull-request tools. See the [MCP reference](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/mcp.md) for the full list. | `npx -y @loupekit/mcp` (0.14.1 and later; on 0.14.0, from a clone). |
 | `loupekit/laravel` | 4 tools: `list-comments`, `get-comment`, `propose-change`, `update-status` | `php artisan mcp:start loupe`, after `composer require laravel/mcp:^0.8` |
 
 The Laravel server registers only when `laravel/mcp` is installed. Until you run `composer require laravel/mcp:^0.8`, the `mcp:start loupe` command does not exist.

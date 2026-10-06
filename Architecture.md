@@ -50,7 +50,7 @@ The browser extension injects the same SDK core into a tab, so it talks to the b
 2. The SDK uploads the screenshot to `POST /v1/blobs`, then posts the comment with status `queue` to `POST /v1/comments`.
 3. The API normalizes the URL and stores the comment. The dashboard and the MCP server read it on their next request. Other open widgets see it on their next poll (step 6).
 4. An agent reads it with `list_comments` and `get_comment`, then writes back a proposal or opens a pull request.
-5. The agent hands the comment back with `mark_thread_addressed`, which moves it to In Review and cannot resolve it. By convention a person resolves it: `update_status` tells the agent never to set Resolved, but it does not refuse it.
+5. The agent hands the comment back with `mark_thread_addressed`, which moves it to In Review and cannot resolve it. A person resolves it. `update_status` on the Node server refuses `resolved` and the legacy `done` since 0.14.1. The Laravel server's `update_status` still accepts `resolved`.
 6. Open widgets re-read comments, open threads and mentions every 10 seconds. With a bridge configured, replies in open threads also arrive at once over SSE.
 
 ## Loupe Hub

@@ -1,8 +1,8 @@
 # Loupe Hub
 
-This page is an overview: it explains what Loupe Hub does and how its parts fit together in Loupe 0.14.0. It is not a setup guide. To set up Hub for the first time, start with the tutorial [Route a ticket between two projects with a local Loupe Hub](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/tutorials/hub-two-projects-local.md). To install and run Hub on a server, follow [Self-host Loupe Hub](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/hub-self-host.md).
+This page is an overview: it explains what Loupe Hub does and how its parts fit together in Loupe 0.14.1. It is not a setup guide. To set up Hub for the first time, start with the tutorial [Route a ticket between two projects with a local Loupe Hub](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/tutorials/hub-two-projects-local.md). To install and run Hub on a server, follow [Self-host Loupe Hub](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/hub-self-host.md).
 
-Loupe Hub is a self-hosted server that moves feedback between the apps of one organization. A *comment* is feedback that a person files in a Loupe app. A comment becomes a *ticket* when Hub sends it to another app, where it appears as a card on that app's board. Two security behaviors are newer than 0.14.0 and are marked **Unreleased**.
+Loupe Hub is a self-hosted server that moves feedback between the apps of one organization. A *comment* is feedback that a person files in a Loupe app. A comment becomes a *ticket* when Hub sends it to another app, where it appears as a card on that app's board. Two security behaviors were added in 0.14.1 and are marked **0.14.1**.
 
 Hub is the private package `@loupekit/hub`. It is not published to npm; you run it from a checkout of the repository.
 
@@ -170,8 +170,8 @@ The project that received the ticket owns its status. When it moves the ticket's
 - There is no replay cache: a signed request can be replayed inside the 300-second window.
 - A project can route only to a project in its own organization.
 - The dashboard does not use signatures. It uses Google sign-in, an `HttpOnly; Secure; SameSite=Lax` session cookie, and an `Origin` check on every form post.
-- **Unreleased:** Hub refuses to deliver to addresses that are not public: loopback, private, link-local (`169.254.0.0/16`), carrier-grade NAT (`100.64.0.0/10`), multicast and reserved addresses. It checks IP literals before connecting and hostnames inside the connection's own DNS lookup. `HUB_ALLOW_PRIVATE_URLS=1` turns the check off, for local development only.
-- **Unreleased:** Hub keeps a `reply_url` only when its path ends in `/v1/hub/inbound`, it has no credentials, and, when the source project has an inbound URL, it shares that origin. Hub checks it again before each update.
+- **0.14.1:** Hub refuses to deliver to addresses that are not public: loopback, private, link-local (`169.254.0.0/16`), carrier-grade NAT (`100.64.0.0/10`), multicast and reserved addresses. It checks IP literals before connecting and hostnames inside the connection's own DNS lookup. `HUB_ALLOW_PRIVATE_URLS=1` turns the check off, for local development only.
+- **0.14.1:** Hub keeps a `reply_url` only when its path ends in `/v1/hub/inbound`, it has no credentials, and, when the source project has an inbound URL, it shares that origin. Hub checks it again before each update.
 
 ## Laravel
 
@@ -218,7 +218,7 @@ The receiver checks Hub's signature, stores incoming tickets in the **Queue** co
 | No row under **Last 20 deliveries**, and nothing in the app log. | The default queue connection is not `sync` and no queue worker is running. | Start a queue worker, for example `php artisan queue:work`. |
 | The comment's `forwarded` field has status `rejected` and error `user not in organization`. | The reporter's email is not a member and does not match the allowed domain. | Add the reporter as a member, or set the allowed domain. |
 | Hub answers `delivery: "none"` and no row appears. | The project has no destination and no webhook URL. | Choose a project under **Send tickets to**, or set a webhook URL. |
-| A local delivery to `127.0.0.1` shows `failed` with an error that starts `refused:` (**Unreleased** builds). | Hub refuses private addresses. | For local development only, start Hub with `HUB_ALLOW_PRIVATE_URLS=1`. |
+| A local delivery to `127.0.0.1` shows `failed` with an error that starts `refused:` (**0.14.1 and later**). | Hub refuses private addresses. | For local development only, start Hub with `HUB_ALLOW_PRIVATE_URLS=1`. |
 
 ## Next steps
 

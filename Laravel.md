@@ -249,7 +249,7 @@ For other clients, see [MCP Integration](MCP-Integration) and [Connect MCP clien
 
 The per-version notes are in [Upgrade Loupe](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/upgrade.md#laravel-package).
 
-1. Require the new version. Replace `<VERSION>` with the version you want, for example `0.14.0`:
+1. Require the new version. Replace `<VERSION>` with the version you want, for example `0.14.1`:
 
    ```bash
    composer require loupekit/laravel:^<VERSION>

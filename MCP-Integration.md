@@ -27,8 +27,7 @@ This page covers the setup steps. The background section and the tools table at 
 
 For the Node server:
 
-- Node.js 24 or later.
-- Git, to clone the repository.
+- Node.js 24 or later, with `npx`.
 - A running Loupe server and its base URL, for example `http://localhost:8787`. See [Getting Started](Getting-Started).
 - Your project key and project secret. The *project secret* is the admin key that `npm run seed` prints on the `admin key` line. The demo project that `npm run seed` creates uses the key `pk_demo_acme` and the secret `sk_demo_acme_0f3b9c` (unless you set `LOUPE_DEMO_SECRET` before seeding).
 - An MCP client. This page uses Claude Code.
@@ -40,54 +39,14 @@ For the Laravel server:
 
 ## Steps: connect the Node server
 
-> **Known issue in 0.14.0.** The published `@loupekit/mcp` 0.14.0 exits at start with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. Its compiled entry imports `@loupekit/shared`, but the package lists it only as a development dependency, so `npx` does not install it. These steps run the server from a clone instead.
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/mohamed-ashraf-elsaed/loupe.git
-   ```
-
-   You should see Git create a `loupe` directory.
-
-2. Go to the clone:
-
-   ```bash
-   cd loupe
-   ```
-
-3. Print the full path of the clone, and note it for step 6:
-
-   ```bash
-   pwd
-   ```
-
-   You should see an absolute path, for example `/srv/loupe`. This is `<ABSOLUTE_PATH_TO_CLONE>`.
-
-4. Install the dependencies:
-
-   ```bash
-   npm install
-   ```
-
-   You should see npm finish with an `added <N> packages` line and no `ERR!` lines.
-
-5. Build the shared package that the MCP server imports:
-
-   ```bash
-   npm run build:shared
-   ```
-
-   You should see the command exit without an error.
-
-6. In the root of the project you work on with Claude Code, create or open `.mcp.json` and add a `loupe` server:
+1. In the root of the project you work on with Claude Code, create or open `.mcp.json` and add a `loupe` server:
 
    ```json
    {
      "mcpServers": {
        "loupe": {
-         "command": "node",
-         "args": ["<ABSOLUTE_PATH_TO_CLONE>/packages/mcp/index.ts"],
+         "command": "npx",
+         "args": ["-y", "@loupekit/mcp"],
          "env": {
            "LOUPE_API": "<API_URL>",
            "LOUPE_PROJECT_KEY": "<PROJECT_KEY>",
@@ -98,14 +57,15 @@ For the Laravel server:
    }
    ```
 
-   - `<ABSOLUTE_PATH_TO_CLONE>`: the path you printed in step 3. Node 24 runs the TypeScript entry directly.
    - `<API_URL>`: the base URL of your Loupe server. If you leave `LOUPE_API` out, the server uses `http://localhost:8787`.
    - `<PROJECT_KEY>`: your project key, for example `pk_demo_acme`.
    - `<PROJECT_SECRET>`: your project secret, the admin key that `npm run seed` printed. The server sends it in the `X-Loupe-Admin` header.
 
-   > **Note:** The local dashboard's **Connect Claude** page shows a similar JSON block with a **Copy** button. It fills in your API URL and project key, but it uses `npx -y @loupekit/mcp`, which fails in 0.14.0, and it leaves `LOUPE_ADMIN_KEY` as the literal text `<your project secret>`. If you copy it, replace `command` and `args` with the values above and replace the secret by hand. Once a fixed release is out, `"command": "npx"` with `"args": ["-y", "@loupekit/mcp"]` works without a clone.
+   > **Note:** The local dashboard's **Connect Claude** page shows the same JSON block with a **Copy** button. It fills in your API URL and project key, but it leaves `LOUPE_ADMIN_KEY` as the literal text `<your project secret>`. If you copy it, replace the secret by hand.
 
-7. If `.mcp.json` holds a real secret, keep it out of version control. In the same project root, run:
+   > **Note:** Fixed in 0.14.1. The published `@loupekit/mcp` 0.14.0 exits at start with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. On 0.14.0, run the server from a clone: run `npm install` and `npm run build:shared` in the clone, then set `"command": "node"` and `"args": ["<ABSOLUTE_PATH_TO_CLONE>/packages/mcp/index.ts"]`.
+
+2. If `.mcp.json` holds a real secret, keep it out of version control. In the same project root, run:
 
    ```bash
    echo .mcp.json >> .gitignore
@@ -113,7 +73,7 @@ For the Laravel server:
 
    You should see `.mcp.json` as the last line of `.gitignore`.
 
-8. Start Claude Code from the same project directory:
+3. Start Claude Code from the same project directory:
 
    ```bash
    claude
@@ -121,11 +81,11 @@ For the Laravel server:
 
    You should see Claude Code ask whether to trust the project's MCP servers.
 
-9. Approve the `loupe` server.
+4. Approve the `loupe` server.
 
-10. In Claude Code, run `/mcp`.
+5. In Claude Code, run `/mcp`.
 
-    You should see `loupe` listed as connected.
+   You should see `loupe` listed as connected.
 
 Any other MCP client that can launch a stdio server works the same way: use the same command, arguments and environment.
 
@@ -198,7 +158,7 @@ The Laravel package registers a local (stdio) MCP server named `loupe`. It needs
 2. Optional, Node server only: to see the server's start-up line, run it by hand. First quit Claude Code, so its copy of the server does not hold the bridge port. Then run:
 
    ```bash
-   LOUPE_API=<API_URL> LOUPE_PROJECT_KEY=<PROJECT_KEY> LOUPE_ADMIN_KEY=<PROJECT_SECRET> node <ABSOLUTE_PATH_TO_CLONE>/packages/mcp/index.ts
+   LOUPE_API=<API_URL> LOUPE_PROJECT_KEY=<PROJECT_KEY> LOUPE_ADMIN_KEY=<PROJECT_SECRET> npx -y @loupekit/mcp
    ```
 
    You should see this line on standard error:
@@ -245,11 +205,10 @@ To turn the bridge off, set `LOUPE_BRIDGE_PORT` to `0`. The comment tools keep w
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The server exits at start with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. | The published `@loupekit/mcp` 0.14.0 does not declare `@loupekit/shared` as a runtime dependency. | Run the server from a clone, as in [connect the Node server](#steps-connect-the-node-server). |
+| The server exits at start with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. | You run `@loupekit/mcp` 0.14.0, which does not declare `@loupekit/shared` as a runtime dependency. | Use 0.14.1 or later, for example `"args": ["-y", "@loupekit/mcp@0.14.1"]`, or run the server from a clone as the note in [connect the Node server](#steps-connect-the-node-server) describes. |
 | A tool fails with an error ending in `→ 401`. | `LOUPE_ADMIN_KEY` is missing or is not the project secret. | Set `LOUPE_ADMIN_KEY` to the project secret (the admin key from `npm run seed`) and restart the client. |
 | `list_comments` fails with an error ending in `→ 404`. | `LOUPE_PROJECT_KEY` names a project the server does not know. | Use a key that exists, for example `pk_demo_acme` after `npm run seed`. |
 | `get_comment`, `update_status`, `propose_change` or `mark_thread_addressed` fails with an error ending in `→ 404`. | The comment id does not exist, for example it was mistyped or the comment was deleted. | Run `list_comments` and use an id from its reply. |
-| `get_recent_events` always fails. | A known defect in 0.14.0: the handler reads a variable before it is defined. | Use `get_activity_summary` or `get_files_touched`, or open the `/monitor` page. |
 | `get_dashboard_url` says the activity dashboard is not running. | The bridge did not start (port 9800 busy) or `LOUPE_BRIDGE_PORT` is `0`. | Free the port or set `LOUPE_BRIDGE_PORT` to a free port, then restart the client. |
 | Claude Code does not list `loupe` in `/mcp`. | `.mcp.json` is not in the directory where you started Claude Code, or you declined the trust prompt. | Start Claude Code from the project root and approve the server. |
 | `php artisan mcp:start loupe` fails with `Command "mcp:start" is not defined.` | `laravel/mcp` is not installed, for example after `composer install --no-dev`. Without it the package does not register its MCP server. | Run `composer require laravel/mcp:^0.8` in the app's root directory (without `--dev` on a production-only install), then run `php artisan mcp:start loupe` again. |
@@ -270,7 +229,7 @@ The agent works a comment like this:
 4. The agent calls `update_status` with `in_review`. With the Node server it can call `mark_thread_addressed` instead, which moves the comment to **In Review** and can post a note for the reviewer.
 5. A person checks the change and moves the comment to **Resolved**.
 
-An agent never resolves a comment. Both servers tell the agent this in the `update_status` description. `mark_thread_addressed` has no status argument, so it cannot resolve anything. Note that `update_status` itself still accepts `resolved` if an agent sends it, so the rule depends on the agent following the description.
+An agent never resolves a comment. Both servers tell the agent this in the `update_status` description. `mark_thread_addressed` has no status argument, so it cannot resolve anything. Since 0.14.1, the Node server's `update_status` also refuses `resolved` (and the legacy `done`) and changes nothing. The Laravel server's `update_status` still accepts `resolved`, so there the rule depends on the agent following the description.
 
 ```mermaid
 sequenceDiagram

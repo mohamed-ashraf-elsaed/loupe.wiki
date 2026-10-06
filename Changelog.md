@@ -12,15 +12,13 @@ Terms used on this page:
 
 | Version | Date | Theme |
 |---|---|---|
-| [Unreleased](#unreleased) | — | Hub delivery hardening |
+| [0.14.1](#0141--2026-10-06) | 2026-10-06 | Hub delivery hardening, MCP server fixes, rewritten docs |
 | [0.14.0](#0140--2026-10-05) | 2026-10-05 | Act from Home, Comments filters, collapsible day groups |
 | [0.13.1](#0131--2026-10-05) | 2026-10-05 | The widget refreshes every 10 seconds |
 | [0.13.0](#0130--2026-10-04) | 2026-10-04 | Two-way sync between projects; replies and mentions on Laravel |
 | [0.12.0](#0120--2026-10-04) | 2026-10-04 | Tickets between projects; live Activity on Laravel |
 
-## Unreleased
-
-These changes are on `main` and are not in 0.14.0.
+## 0.14.1 — 2026-10-06
 
 **Security**
 
@@ -32,6 +30,16 @@ These changes are on `main` and are not in 0.14.0.
 
   Never set it in production. See [Loupe Hub](Loupe-Hub#security).
 - **Hub keeps a `reply_url` only when it points at the package's receiver.** The path must end in `/v1/hub/inbound` and the URL must carry no credentials. When the source project has an inbound URL, the `reply_url` must share its origin. Hub checks again before each update, so stored values are covered too.
+
+**Fixed**
+
+- **`npx -y @loupekit/mcp` starts again.** `@loupekit/mcp` now lists `@loupekit/shared` under `dependencies`. In 0.14.0 it was only a development dependency, so npm did not install it and the server exited with `ERR_MODULE_NOT_FOUND`.
+- **`get_recent_events` works.** In 0.14.0 the MCP tool failed on every call, because its handler read a variable before it was defined.
+- **`update_status` refuses `resolved`.** Its description always said that only a person resolves a comment. The tool now refuses `resolved` (and the legacy `done`) and changes nothing. An agent sets `in_review` or calls `mark_thread_addressed` instead.
+
+**Documentation**
+
+- The documentation was rewritten as tutorials, how-to guides, reference pages and explanations, with new screenshots, together with the package READMEs, the site and this wiki.
 
 ## 0.14.0 — 2026-10-05
 

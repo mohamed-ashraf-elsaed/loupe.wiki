@@ -70,7 +70,7 @@ The extension is not on npm and has no store link in this repository. You build 
 
 8. Select the `packages/extension` folder of your clone.
 
-   You should see **Loupe — visual feedback** version 0.14.0 in the list.
+   You should see **Loupe — visual feedback** version 0.14.1 in the list.
 
 9. Open the puzzle-piece (Extensions) menu in the browser toolbar and pin **Loupe — visual feedback**.
 

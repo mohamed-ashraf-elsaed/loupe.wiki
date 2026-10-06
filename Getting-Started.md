@@ -1,6 +1,6 @@
 # Getting Started
 
-This page shows you how to run Loupe 0.14.0 on your machine and leave your first comment, then lists each way to add Loupe to your own app with its first steps and a link to the full guide.
+This page shows you how to run Loupe 0.14.1 on your machine and leave your first comment, then lists each way to add Loupe to your own app with its first steps and a link to the full guide.
 
 **Contents**
 
@@ -294,16 +294,14 @@ Full guide: [Use the browser extension](https://github.com/mohamed-ashraf-elsaed
 
 MCP (Model Context Protocol) is a protocol that lets an AI agent call tools that a separate program provides. `@loupekit/mcp` is such a program: it gives an agent like Claude Code tools to list, read and update your comments. The agent starts it for you; you do not run it in a terminal.
 
-The published 0.14.0 package fails at start with `ERR_MODULE_NOT_FOUND`, so register the copy in your clone instead. `npm run build` in [Try Loupe locally](#try-loupe-locally) already built what it needs.
-
 1. In the root of the project you work on with Claude Code, create a file named `.mcp.json`:
 
    ```json
    {
      "mcpServers": {
        "loupe": {
-         "command": "node",
-         "args": ["<ABSOLUTE_PATH_TO_CLONE>/packages/mcp/index.ts"],
+         "command": "npx",
+         "args": ["-y", "@loupekit/mcp"],
          "env": {
            "LOUPE_API": "http://localhost:8787",
            "LOUPE_PROJECT_KEY": "pk_demo_acme",
@@ -314,7 +312,7 @@ The published 0.14.0 package fails at start with `ERR_MODULE_NOT_FOUND`, so regi
    }
    ```
 
-   `<ABSOLUTE_PATH_TO_CLONE>` is the full path of the `loupe` directory you cloned. To print it, run `pwd` in that directory.
+   `npx` downloads the published `@loupekit/mcp` package. Fixed in 0.14.1: version 0.14.0 fails at start with `ERR_MODULE_NOT_FOUND`, so on 0.14.0 set `"command": "node"` and `"args": ["<ABSOLUTE_PATH_TO_CLONE>/packages/mcp/index.ts"]` to run the copy in your clone.
 
 2. Start Claude Code from the same directory:
 
@@ -384,7 +382,7 @@ To send a ticket through Hub with these secrets, follow the [tutorial: route a t
 | Comments on the demo page do not reach the board. | `LOUPE_DEMO_SECRET` was set when you ran `npm run seed`, so the project secret no longer matches the HMAC built into the demo page. | Run `unset LOUPE_DEMO_SECRET`, then `npm run seed` again, and reload the demo page. |
 | The console shows `[loupe] init requires a projectKey` or `[loupe] init requires user.id`. | `init()` was called without `projectKey` or `user.id`. | Pass both. The widget does not start without them. |
 | The dashboard says it is not authorized. | The `?key=` value is missing or wrong. | Open `http://localhost:8787/dashboard/?key=sk_demo_acme_0f3b9c`, or use the admin key that `npm run seed` printed. |
-| `npx -y @loupekit/mcp` exits with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. | The published 0.14.0 package does not declare `@loupekit/shared` as a runtime dependency. | Register the clone copy, as shown in [MCP server](#mcp-server). |
+| `npx -y @loupekit/mcp` exits with `ERR_MODULE_NOT_FOUND` for `@loupekit/shared`. | `npx` ran the published 0.14.0 package, which does not declare `@loupekit/shared` as a runtime dependency. | Use 0.14.1 or later, for example `"args": ["-y", "@loupekit/mcp@0.14.1"]`. See [MCP server](#mcp-server). |
 | The extension does nothing after **Start Loupe on this tab**. | The popup has no project key or user id, or the site was hidden from the right-click menu. | Fill in both fields and save. On a hidden site, right-click the page and choose **Show / hide Loupe on this page**. |
 | The Hub page shows **GOOGLE_CLIENT_ID is not configured on this server.** | Hub was started without `GOOGLE_CLIENT_ID`. | Create a Google OAuth client and start Hub with `GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID>`. See [Self-host Loupe Hub](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/hub-self-host.md). |
 

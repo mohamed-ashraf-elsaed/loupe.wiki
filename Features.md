@@ -1,6 +1,6 @@
 # Features
 
-This page summarizes what Loupe 0.14.0 does and why each part exists. It describes features; it does not teach you to use them. For step-by-step tasks, read [Use the Loupe widget](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/use-the-widget.md).
+This page summarizes what Loupe 0.14.1 does and why each part exists. It describes features; it does not teach you to use them. For step-by-step tasks, read [Use the Loupe widget](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/use-the-widget.md).
 
 Terms used on this page:
 

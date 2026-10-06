@@ -2,7 +2,7 @@
 
 # Authentication
 
-This page is an overview. It explains how each Loupe backend decides who a user is and what that user may do, and it describes Loupe 0.14.0. One short how-to, [Sign a user for the local server](#sign-a-user-for-the-local-server), shows the steps for the local server. For the full explanation, with every source reference, read [Identity, access and privacy in Loupe](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/explanation/auth-and-privacy.md).
+This page is an overview. It explains how each Loupe backend decides who a user is and what that user may do, and it describes Loupe 0.14.1. One short how-to, [Sign a user for the local server](#sign-a-user-for-the-local-server), shows the steps for the local server. For the full explanation, with every source reference, read [Identity, access and privacy in Loupe](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/explanation/auth-and-privacy.md).
 
 ## Contents
 
