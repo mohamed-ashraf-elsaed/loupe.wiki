@@ -1,222 +1,93 @@
-# Loupe — Architecture
+# Architecture
 
-Loupe turns a comment a PM leaves on a live product into an actionable, fully-contextual
-task for a developer (or for Claude Code). This document explains how every piece fits
-together and how the non-obvious logic works.
+This page explains how the Loupe packages fit together and how a comment moves through them. For the full explanation, read [docs/ARCHITECTURE.md](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/ARCHITECTURE.md). The wiki also covers two topics in depth: [Re-anchoring](Re-anchoring) and [Authentication](Authentication).
 
-- [System overview](#system-overview)
-- [The feedback loop](#the-feedback-loop-end-to-end)
-- [Packages](#packages)
-- [Re-anchoring: the crown jewel](#re-anchoring-the-crown-jewel)
-- [Authentication](#authentication)
-- [Data model](#data-model)
-- [Screenshots & object storage](#screenshots--object-storage)
-- [URL normalization](#url-normalization)
-- [The browser extension](#the-browser-extension)
-- [Seams (extension points)](#seams-extension-points)
+## Terms
 
-## System overview
+| Term | Meaning |
+|---|---|
+| *Comment* | One piece of feedback pinned to a page. Each comment carries a conversation, called its *thread*. |
+| *Project* | The scope comments belong to, identified by a project key such as `pk_demo_acme`. |
+| *Project secret* | The server-side secret of a project. The server checks it to authenticate admin requests and to verify a signed user id. |
+| *Anchor* | What the widget records about the element you picked, so it can find that element again after the page changes. See [Re-anchoring](Re-anchoring). |
+| *Stage* | Where a comment sits on the board: Queue, To Do, In Progress, In Review or Resolved. |
+| *MCP* | Model Context Protocol, the protocol an AI agent such as Claude Code uses to call Loupe's tools. See [MCP Integration](MCP-Integration). |
+| *Bridge* | A small local HTTP server that the MCP server starts on `127.0.0.1:9800`. A widget uses it only when you set the SDK's `bridge` option to its URL. |
+| *SSE* | Server-sent events: a one-way stream from a server to the browser. |
+| *Ticket* | A comment while it travels between projects through Loupe Hub. |
+
+## Overview
 
 ```mermaid
 flowchart LR
-  subgraph Product["Customer product (any site)"]
-    SDK["@loupekit/sdk<br/>Shadow-DOM widget"]
-  end
-  subgraph Ext["Any site (no install)"]
-    EXT["@loupekit/extension<br/>MV3 + captureVisibleTab"]
-  end
-  subgraph Backend["@loupekit/server (one Node process)"]
-    API["HTTP API<br/>node:http"]
-    DBSEAM["db.ts seam"]
-    BLOB["blobs.ts seam"]
-    STATIC["static hosting<br/>/dashboard /demo /sdk"]
-  end
-  PG[("Postgres<br/>PGlite / hosted")]
-  OBJ[["Object storage<br/>disk / S3"]]
-  DASH["@loupekit/dashboard<br/>Kanban triage"]
-  MCP["@loupekit/mcp<br/>MCP server"]
-  CLAUDE["Claude Code"]
-
-  SDK -->|"identity HMAC"| API
-  EXT -->|"identity HMAC"| API
-  API --> DBSEAM --> PG
-  API --> BLOB --> OBJ
-  API --> STATIC
-  DASH -->|"admin key"| API
-  MCP -->|"admin key"| API
-  CLAUDE <-->|"MCP tools"| MCP
-  DASH -.serves.- STATIC
+  SDK["@loupekit/sdk widget<br/>(or the extension)"] -->|"X-Loupe-User + X-Loupe-Hmac"| API["@loupekit/server<br/>API, Postgres, blobs"]
+  SDK -->|"session cookie + CSRF"| LARA["loupekit/laravel<br/>inside your app"]
+  DASH["Kanban dashboard"] -->|"X-Loupe-Admin"| API
+  MCP["@loupekit/mcp + local bridge"] -->|"X-Loupe-Admin"| API
+  AGENT["MCP client, e.g. Claude Code"] <-->|"MCP tools over stdio"| MCP
+  SDK -.->|"presence, SSE"| MCP
+  LARA <-->|"signed tickets and updates"| HUB["Loupe Hub"]
 ```
 
-Everything runs from a single Node process locally — the API, the database (embedded
-PGlite), object storage (disk), and static hosting of the dashboard, demo, and SDK bundle.
+The browser extension injects the same SDK core into a tab, so it talks to the backend the same way the widget does. The Laravel package is the Hub client that ships with Loupe: it sends tickets to Hub and receives them on `POST v1/hub/inbound`. Any other app must sign its requests to Hub itself.
 
-## The feedback loop (end to end)
+## Components
 
-```mermaid
-sequenceDiagram
-  actor PM as PM (in the product)
-  participant SDK as @loupekit/sdk
-  participant API as @loupekit/server
-  participant PG as Postgres
-  participant OBJ as Object storage
-  actor Dev as Developer
-  participant MCP as @loupekit/mcp
-  participant Claude as Claude Code
+| Component | What it does | Reference |
+|---|---|---|
+| `@loupekit/sdk` | The widget. Mounts in a shadow root (an isolated DOM subtree, so page styles do not leak in) on `#loupe-root`, and talks to a backend through a `StorageAdapter`: HTTP when `apiBase` is set, `localStorage` otherwise. | [SDK](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/sdk.md) |
+| `@loupekit/shared` | Types and pure helpers every package agrees on: the `Comment` shape, the five stages, `normalizeUrl`, mentions, reactions, presence. | [Shared types](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/shared.md) |
+| `@loupekit/server` | A `node:http` API on port 8787 with Postgres, blobs on disk, Slack and Telegram integrations, and static hosting of the dashboard, demo and SDK. Without `DATABASE_URL` it uses PGlite, a Postgres engine embedded in the process. | [Local server](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/server.md) |
+| `@loupekit/dashboard` | Kanban board with one column per stage: Queue, To Do, In Progress, In Review, Resolved. | [Local server](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/server.md) |
+| `@loupekit/mcp` | 19 MCP tools over stdio, plus the bridge on `127.0.0.1:9800` for presence, live threads and the `/monitor` page. | [MCP Integration](MCP-Integration), [MCP server](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/mcp.md) |
+| `@loupekit/extension` | Manifest V3 extension that injects the same SDK core into any tab on request, with screenshots from `captureVisibleTab`. | [Browser Extension](Browser-Extension) |
+| `loupekit/laravel` | Replaces the server, dashboard and MCP server inside a Laravel app: Eloquent models, gates, events, 4 MCP tools, and the Hub sender and receiver. | [Laravel](Laravel), [Laravel package](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/LARAVEL.md) |
+| `@loupekit/hub` | Optional, self-hosted service that connects the apps of one organization. | [Loupe Hub](Loupe-Hub) |
 
-  PM->>SDK: click element, write comment
-  SDK->>SDK: captureAnchor() + element context + screenshot
-  SDK->>API: POST /v1/blobs (screenshot)  [HMAC]
-  API->>OBJ: store PNG
-  OBJ-->>API: url
-  SDK->>API: POST /v1/comments (with screenshot URL)  [HMAC]
-  API->>PG: INSERT (url normalized)
-  Note over API,PG: comment now visible to dashboard + MCP
-  Dev->>Claude: "work through Loupe comments"
-  Claude->>MCP: list_comments / get_comment  [admin]
-  MCP->>API: GET /v1/comments
-  API->>PG: SELECT
-  API-->>Claude: request + element HTML + styles + screenshot URL
-  Claude->>MCP: update_status(done)
-  MCP->>API: PATCH /v1/comments/:id
-```
+## Data flow
 
-## Packages
+1. A reviewer picks an element or region. The SDK records an anchor, the element's HTML and styles, and a screenshot.
+2. The SDK uploads the screenshot to `POST /v1/blobs`, then posts the comment with status `queue` to `POST /v1/comments`.
+3. The API normalizes the URL and stores the comment. The dashboard and the MCP server read it on their next request. Other open widgets see it on their next poll (step 6).
+4. An agent reads it with `list_comments` and `get_comment`, then writes back a proposal or opens a pull request.
+5. The agent hands the comment back with `mark_thread_addressed`, which moves it to In Review and cannot resolve it. By convention a person resolves it: `update_status` tells the agent never to set Resolved, but it does not refuse it.
+6. Open widgets re-read comments, open threads and mentions every 10 seconds. With a bridge configured, replies in open threads also arrive at once over SSE.
 
-```mermaid
-flowchart TD
-  SHARED["@loupekit/shared<br/>types + normalizeUrl (built)"]
-  SDK["@loupekit/sdk"]
-  DASH["@loupekit/dashboard"]
-  SRV["@loupekit/server"]
-  MCP["@loupekit/mcp"]
-  EXT["@loupekit/extension"]
-  SHARED --> SDK
-  SHARED --> DASH
-  SHARED --> SRV
-  SHARED --> MCP
-  SDK --> EXT
-```
+## Loupe Hub
 
-| Package | Runtime | Build | Responsibility |
-|---|---|---|---|
-| `@loupekit/shared` | both | `tsc` → dist | Canonical types + `normalizeUrl` |
-| `@loupekit/sdk` | browser | tsup (ESM + IIFE) | Inspect, comment, capture, re-anchor |
-| `@loupekit/server` | Node (native TS) | none | API, Postgres, blobs, auth, static |
-| `@loupekit/dashboard` | browser | tsup (ESM) | Kanban triage board |
-| `@loupekit/mcp` | Node (native TS) | none | MCP server for Claude Code |
-| `@loupekit/extension` | browser | tsup (IIFE) | MV3 extension, pixel-perfect capture |
-| `@loupekit/hub` (private) | Node (native TS) | none | Orgs/members/projects dashboard; verifies issues, forwards to signed webhooks — see [Loupe Hub](Loupe-Hub) |
+Hub is not published to npm; you run it from `packages/hub` in the repository. People sign in with Google, and an owner manages members, an allowed email domain and projects.
 
-## Re-anchoring: the crown jewel
+An app sends a ticket to `POST /v1/issues`. It signs the request with `HMAC-SHA256(timestamp + "." + body)`, a keyed hash, using its project secret. Hub rejects a timestamp more than 300 seconds away from its clock. Hub accepts the ticket only when the author is a member or on the allowed domain. It then routes the ticket in this order:
 
-A pin must survive the developer rewriting the markup. Loupe stores a multi-signal
-*fingerprint* and re-resolves it by scoring candidates on every load and DOM change.
+1. To the destination project's inbound URL, the endpoint where that project's app receives tickets.
+2. Otherwise, to the project's webhook, an external URL you configure.
+3. Otherwise, nowhere: Hub answers `delivery: "none"`.
 
-```mermaid
-flowchart TD
-  A["resolveAnchor(anchor)"] --> B{"unique testid / id?"}
-  B -- yes --> B1["score 0.98 — return"]
-  B -- no --> C{"cssPath rooted at a<br/>stable id, single match,<br/>same tag?"}
-  C -- yes --> C1["score 0.90 — return<br/>(survives changed content)"]
-  C -- no --> D["weighted similarity scan<br/>text .34 · attrs .22 · testid .22<br/>cssPath .20 · tag .12 · position .10"]
-  D --> E{"best score ≥ 0.5?"}
-  E -- yes --> E1["pin to best element"]
-  E -- no --> E2["mark 'detached'<br/>(never pin to the wrong element)"]
-```
+Each delivery makes up to 3 attempts.
 
-`captureAnchor` records: stable id/testid, a CSS path anchored at the nearest stable
-ancestor, an XPath, normalized text, identifying attributes, nth-of-type, and the
-bounding rect + viewport (for positional scoring and the detached fallback). Live proof
-is in `docs/before-redeploy.png` / `docs/after-redeploy.png`.
+**Two-way sync.** Since 0.13.0, a ticket delivered from one project to another stays linked. The receiving project owns the status, replies flow both ways through `POST /v1/issues/{id}/updates`, and the sender's widget shows a chip such as "→ Tracker".
 
-## Authentication
-
-```mermaid
-flowchart TD
-  R["request"] --> P{"project found?"}
-  P -- no --> E404["404"]
-  P -- yes --> ADM{"X-Loupe-Admin == secret?"}
-  ADM -- yes --> OKA["authorized (admin) — dashboard / MCP"]
-  ADM -- no --> USR{"HMAC-SHA256(user, secret)<br/>== X-Loupe-Hmac?"}
-  USR -- yes --> OKU["authorized (user) — SDK"]
-  USR -- no --> E401["401"]
-```
-
-The host app's **server** computes the user HMAC and injects it into the page — the
-browser never sees the secret. The dashboard and MCP server act as admin. Writes are
-gated; a user may only post comments as themselves.
-
-## Data model
-
-```mermaid
-erDiagram
-  PROJECTS ||--o{ COMMENTS : has
-  PROJECTS {
-    text project_key PK
-    text name
-    text secret
-    text_array allowed_origins
-    timestamptz created_at
-  }
-  COMMENTS {
-    text id PK
-    text project_key FK
-    text url "normalized"
-    text status "queue|todo|in_progress|in_review|resolved"
-    text priority "critical|high|medium|low"
-    text change_type "frontend|backend|api|other"
-    text repo "org/repo (nullable)"
-    text branch "branch (nullable)"
-    text body
-    jsonb author
-    jsonb anchor
-    jsonb context
-    jsonb offset
-    text screenshot_url
-    timestamptz created_at
-  }
-```
-
-## Screenshots & object storage
-
-The SDK uploads the PNG to `POST /v1/blobs` and stores only the returned **URL** on the
-comment, so lists and reads never carry base64. `blobs.ts` is a seam: local disk today,
-S3/R2 with signed URLs in production. `[data-loupe-redact]` regions and Loupe's own UI
-are excluded before the image ever leaves the browser.
-
-## URL normalization
-
-`normalizeUrl` (in `@loupekit/shared`) strips `utm_*`, click ids (`gclid`, `fbclid`, …), and
-Loupe's dev params (`api`, `key`), sorts the remaining query, and drops trailing slashes.
-Applied server-side on write and on the list filter, so `/checkout?utm_source=x` and
-`/checkout` share one comment thread instead of fragmenting.
-
-## The browser extension
-
-Identical SDK core; the only difference is the screenshot source.
-
-```mermaid
-sequenceDiagram
-  participant C as content.js (SDK core)
-  participant BG as background.js (worker)
-  C->>BG: LOUPE_CAPTURE
-  BG->>BG: chrome.tabs.captureVisibleTab (real pixels)
-  BG-->>C: full-page PNG
-  C->>C: crop to element rect (× dpr), paint over redacted regions
-  C-->>C: return data URL to the SDK (uploaded as a blob)
-```
-
-The SDK exposes a `captureScreenshot` override in its config; the extension passes this
-function, so nothing else in the widget changes.
+See [Loupe Hub](Loupe-Hub) and [How Loupe Hub works](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/explanation/hub.md).
 
 ## Seams (extension points)
 
-Change implementations behind these; leave the contracts alone.
+A *seam* is a place where you swap an implementation without changing the contracts around it. The full table is in [docs/ARCHITECTURE.md#seams](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/ARCHITECTURE.md#seams).
 
-| Seam | File | Local | Production |
-|---|---|---|---|
-| Storage adapter | `sdk/src/store.ts` / `http-adapter.ts` | localStorage / HTTP | HTTP |
-| Database | `server/db.ts` | PGlite | hosted Postgres (`DATABASE_URL`) |
-| Object storage | `server/blobs.ts` | disk | S3 / R2 signed URLs |
-| Screenshot capture | SDK `captureScreenshot` config | modern-screenshot | extension `captureVisibleTab` |
+| Seam | Default | What you can plug in |
+|---|---|---|
+| `StorageAdapter` (SDK) | HTTP with `apiBase`, `localStorage` without | Any backend that implements the full adapter interface |
+| `headers`, `credentials` (SDK) | none | Session auth, as the Laravel package does |
+| `captureScreenshot`, `captureRegion`, `captureRecording` (SDK) | `modern-screenshot`, `getDisplayMedia` | Pixel-accurate capture, as the extension does |
+| `tabs`, `generate`, `onRequestAccess` (SDK) | No extra tabs after the built-in Home, Comments, Activity and Chat (Chat stays dimmed unless `chat: true`); no `generate` or `onRequestAccess` | Your own panel pages and your own model call |
+| Integration providers (server) | Slack, Telegram | Another provider that implements the `IntegrationProvider` interface (`id`, `label`, `blurb`, `fields`, `test`, `render`, `send`), registered in `packages/server/providers/index.ts`. This is a source change. |
+| Database (server) | embedded PGlite | Postgres through `DATABASE_URL` |
+| Laravel events and resolvers | the auth user | Listeners on `CommentCreated`, `TicketReceived` and others; your own `user_resolver` and `people_resolver` |
+
+## Related pages
+
+- [Getting Started](Getting-Started): run Loupe locally and pick an integration.
+- [MCP Integration](MCP-Integration): connect an agent to the board.
+- [Re-anchoring](Re-anchoring): how a pin finds its element after the page changes.
+- [Authentication](Authentication): how each backend decides who you are.
+- [Loupe Hub](Loupe-Hub): route tickets between the apps of one organization.
+- [Releases & Versioning](Releases): the current version and how releases work.
