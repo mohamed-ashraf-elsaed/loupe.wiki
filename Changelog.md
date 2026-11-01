@@ -12,11 +12,34 @@ Terms used on this page:
 
 | Version | Date | Theme |
 |---|---|---|
+| [0.15.0](#0150--2026-11-01) | 2026-11-01 | Laravel 11 dropped; docs move to loupe.mohamedashrafelsaed.com |
+| [0.14.2](#0142--2026-10-08) | 2026-10-08 | Recording, top-layer panel and submit fixes in the widget |
 | [0.14.1](#0141--2026-10-06) | 2026-10-06 | Hub delivery hardening, MCP server fixes, rewritten docs |
 | [0.14.0](#0140--2026-10-05) | 2026-10-05 | Act from Home, Comments filters, collapsible day groups |
 | [0.13.1](#0131--2026-10-05) | 2026-10-05 | The widget refreshes every 10 seconds |
 | [0.13.0](#0130--2026-10-04) | 2026-10-04 | Two-way sync between projects; replies and mentions on Laravel |
 | [0.12.0](#0120--2026-10-04) | 2026-10-04 | Tickets between projects; live Activity on Laravel |
+
+## 0.15.0 — 2026-11-01
+
+**Removed**
+
+- **Laravel 11 support in `loupekit/laravel`.** The package now requires the `illuminate/*` components at `^12.0|^13.0`. Composer 2.9 and later refuses every Laravel 11 release, because each one is affected by security advisories that have no fixed 11.x version. To stay on Laravel 11, pin `loupekit/laravel` to `^0.14`. Laravel 10 was never supported.
+
+**Changed**
+
+- **The documentation site moved to [loupe.mohamedashrafelsaed.com](https://loupe.mohamedashrafelsaed.com/).** The paths stay the same.
+- **Package metadata points at the author's site.** `@loupekit/sdk`, `@loupekit/mcp`, `@loupekit/shared` and `loupekit/laravel` list `https://mohamedashrafelsaed.com/projects/loupe/` as their homepage, and their author entry links to [mohamedashrafelsaed.com](https://mohamedashrafelsaed.com). No code changed.
+
+## 0.14.2 — 2026-10-08
+
+**Fixed**
+
+- **A recording no longer ends without explanation.** The recording pill shows the elapsed `m:ss`, the duration cap is 60s (`recordMaxMs`), a 16 MiB size guard (`recordMaxBytes`) keeps the clip shippable, and when the recorder stops itself the panel says why.
+- **The widget is hidden while recording**, so the panel, launcher and pins are no longer filmed.
+- **A host app's `<dialog>` can no longer cover the panel.** The widget joins the browser's top layer as a `popover="manual"`.
+- **Submitting no longer hangs on "Saving…"** when a save fails, and submit is faster: the element screenshot is captured in the background, and uploads run in parallel.
+- **A region comment no longer carries a container's whole text** in its anchor.
 
 ## 0.14.1 — 2026-10-06
 

@@ -29,7 +29,7 @@ This page shows you how to run Loupe 0.14.1 on your machine and leave your first
   You should see `v24` or a later major version, for example `v24.4.0`.
 
 - **Git**, to clone the repository.
-- **For the Laravel package only:** PHP 8.2 or later (8.3 or later for Laravel 13), a Laravel 11, 12 or 13 app, and Composer.
+- **For the Laravel package only:** PHP 8.2 or later (8.3 or later for Laravel 13), a Laravel 12 or 13 app, and Composer.
 
 ## Try Loupe locally
 
@@ -143,7 +143,7 @@ Pick the integration that matches your app. Each section gives the first steps; 
 |---|---|---|---|
 | [Script tag](#script-tag) | You want the widget on a page without a build step. | `<script src="http://localhost:8787/sdk/index.global.js">` | [Embed the widget with a script tag](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/embed-script-tag.md) |
 | [npm](#npm) | Your app uses a bundler. | `npm i @loupekit/sdk` | [Install the SDK from npm](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/install-npm.md) |
-| [Laravel](#laravel) | Your app runs Laravel 11, 12 or 13. | `composer require loupekit/laravel` | [Install the Laravel package](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/laravel-install.md) |
+| [Laravel](#laravel) | Your app runs Laravel 12 or 13. | `composer require loupekit/laravel` | [Install the Laravel package](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/laravel-install.md) |
 | [Browser extension](#browser-extension) | You want to comment on a site you cannot change. | `npm run build` | [Use the browser extension](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/browser-extension.md) |
 | [MCP server](#mcp-server) | You want an AI agent to read and act on comments. | `.mcp.json` entry | [Connect MCP clients](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/connect-mcp-clients.md) |
 | [Local server](#local-server) | You need the comment API for the script tag, npm or extension. | `npm start` | [Run the local server](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/run-local-server.md) |

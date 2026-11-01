@@ -19,7 +19,7 @@ Package page: [loupekit/laravel on Packagist](https://packagist.org/packages/lou
 ## Prerequisites
 
 - PHP 8.2 or later. Laravel 13 itself needs PHP 8.3 or later.
-- Laravel 11, 12 or 13.
+- Laravel 12 or 13. Loupe 0.14 and earlier also support Laravel 11.
 - An authentication system with a route named `login`. The widget appears only for a signed-in user, and the dashboard sits behind your app's authentication. Laravel 11 and later ship no authentication scaffolding, so a new app has no `login` route.
 - A database connection that `php artisan migrate` can write to. Loupe creates its tables there.
 - Composer, and a terminal open in your app's root directory.

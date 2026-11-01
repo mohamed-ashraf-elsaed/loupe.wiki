@@ -221,7 +221,7 @@ Run these from `packages/laravel`.
 | Workflow | Runs on | What it runs |
 |---|---|---|
 | `CI` (`.github/workflows/ci.yml`) | Every push to `main` and every pull request | Node 24, then `npm ci`, `npm run build:shared` and `npm test` |
-| `laravel-package` (`.github/workflows/laravel.yml`), job `test` | Pushes to `main` and pull requests that change `packages/laravel/**` or the workflow | `composer run test:coverage-100` with PCOV on PHP 8.2, 8.3 and 8.4 against Laravel 11, 12 and 13, except PHP 8.2 with Laravel 13 (8 jobs) |
+| `laravel-package` (`.github/workflows/laravel.yml`), job `test` | Pushes to `main` and pull requests that change `packages/laravel/**` or the workflow | `composer run test:coverage-100` with PCOV on PHP 8.2, 8.3 and 8.4 against Laravel 12 and 13, except PHP 8.2 with Laravel 13 (5 jobs) |
 | `laravel-package`, job `stranger` | Same as above | `bin/stranger-test.sh` on PHP 8.2 with Laravel 12, and PHP 8.4 with Laravel 13 |
 
 ## Next steps

@@ -35,7 +35,7 @@ For the Node server:
 For the Laravel server:
 
 - The `loupekit/laravel` package installed and migrated. See [Install the Laravel package](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/laravel-install.md).
-- The `laravel/mcp` package, version `^0.8` (it supports Laravel 11, 12 and 13). The Loupe MCP server registers only when `laravel/mcp` is installed. Step 1 of [connect the Laravel server](#steps-connect-the-laravel-server) installs it.
+- The `laravel/mcp` package, version `^0.8` (it supports Laravel 12 and 13). The Loupe MCP server registers only when `laravel/mcp` is installed. Step 1 of [connect the Laravel server](#steps-connect-the-laravel-server) installs it.
 
 ## Steps: connect the Node server
 
