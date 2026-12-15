@@ -12,6 +12,7 @@ Terms used on this page:
 
 | Version | Date | Theme |
 |---|---|---|
+| [0.15.1](#0151--2026-12-15) | 2026-12-15 | Cheaper widget polling on Laravel (conditional GETs) |
 | [0.15.0](#0150--2026-11-01) | 2026-11-01 | Laravel 11 dropped; docs move to loupe.mohamedashrafelsaed.com |
 | [0.14.2](#0142--2026-10-08) | 2026-10-08 | Recording, top-layer panel and submit fixes in the widget |
 | [0.14.1](#0141--2026-10-06) | 2026-10-06 | Hub delivery hardening, MCP server fixes, rewritten docs |
@@ -19,6 +20,12 @@ Terms used on this page:
 | [0.13.1](#0131--2026-10-05) | 2026-10-05 | The widget refreshes every 10 seconds |
 | [0.13.0](#0130--2026-10-04) | 2026-10-04 | Two-way sync between projects; replies and mentions on Laravel |
 | [0.12.0](#0120--2026-10-04) | 2026-10-04 | Tickets between projects; live Activity on Laravel |
+
+## 0.15.1 — 2026-12-15
+
+**Changed**
+
+- **Laravel:** `GET {path}/v1/comments` and `GET {path}/v1/notifications` answer conditional requests. The response carries an `ETag` built from a cheap marker of the list and `Cache-Control: private, no-cache`, so the browser revalidates every poll and an unchanged list is an empty `304` that loads no rows. A change shows on the next poll; a raw write that leaves the timestamps alone shows within a minute. The SDK needs no change.
 
 ## 0.15.0 — 2026-11-01
 
