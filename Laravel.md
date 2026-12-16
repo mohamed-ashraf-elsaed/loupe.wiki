@@ -219,7 +219,7 @@ The package includes a local *MCP server* named `loupe`. MCP (Model Context Prot
 1. In your app's root directory, install `laravel/mcp`:
 
    ```bash
-   composer require laravel/mcp:^0.8 --dev
+   composer require laravel/mcp:^1.2.1 --dev
    ```
 
    You should see Composer finish with a line `laravel/mcp ..... DONE`.

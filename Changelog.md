@@ -12,6 +12,7 @@ Terms used on this page:
 
 | Version | Date | Theme |
 |---|---|---|
+| [0.15.2](#0152--2026-12-16) | 2026-12-16 | Laravel MCP moves to `laravel/mcp` ^1.2.1 (security) |
 | [0.15.1](#0151--2026-12-15) | 2026-12-15 | Cheaper widget polling on Laravel (conditional GETs) |
 | [0.15.0](#0150--2026-11-01) | 2026-11-01 | Laravel 11 dropped; docs move to loupe.mohamedashrafelsaed.com |
 | [0.14.2](#0142--2026-10-08) | 2026-10-08 | Recording, top-layer panel and submit fixes in the widget |
@@ -20,6 +21,12 @@ Terms used on this page:
 | [0.13.1](#0131--2026-10-05) | 2026-10-05 | The widget refreshes every 10 seconds |
 | [0.13.0](#0130--2026-10-04) | 2026-10-04 | Two-way sync between projects; replies and mentions on Laravel |
 | [0.12.0](#0120--2026-10-04) | 2026-10-04 | Tickets between projects; live Activity on Laravel |
+
+## 0.15.2 — 2026-12-16
+
+**Security**
+
+- **Laravel:** the optional `laravel/mcp` dependency is now `^1.2.1`. Composer refuses every 0.8 release because of security advisories (PKSA-5q4v-xk3h-245g, PKSA-88pq-9bwm-q4nh, PKSA-dy2g-9q4m-kp74), and 1.2.1 is the first clean version. The four MCP tools work unchanged: `php artisan mcp:start loupe` answers both the 1.x `server/discover` handshake and older clients that open with `initialize`. Install it with `composer require laravel/mcp:^1.2.1`.
 
 ## 0.15.1 — 2026-12-15
 

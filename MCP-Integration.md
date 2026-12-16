@@ -35,7 +35,7 @@ For the Node server:
 For the Laravel server:
 
 - The `loupekit/laravel` package installed and migrated. See [Install the Laravel package](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/laravel-install.md).
-- The `laravel/mcp` package, version `^0.8` (it supports Laravel 12 and 13). The Loupe MCP server registers only when `laravel/mcp` is installed. Step 1 of [connect the Laravel server](#steps-connect-the-laravel-server) installs it.
+- The `laravel/mcp` package, version `^1.2.1` (it supports Laravel 12 and 13). The Loupe MCP server registers only when `laravel/mcp` is installed. Step 1 of [connect the Laravel server](#steps-connect-the-laravel-server) installs it.
 
 ## Steps: connect the Node server
 
@@ -96,7 +96,7 @@ The Laravel package registers a local (stdio) MCP server named `loupe`. It needs
 1. In your Laravel app's root directory, install `laravel/mcp`:
 
    ```bash
-   composer require laravel/mcp:^0.8 --dev
+   composer require laravel/mcp:^1.2.1 --dev
    ```
 
    You should see Composer add `laravel/mcp` to `require-dev` in `composer.json`.
@@ -211,7 +211,7 @@ To turn the bridge off, set `LOUPE_BRIDGE_PORT` to `0`. The comment tools keep w
 | `get_comment`, `update_status`, `propose_change` or `mark_thread_addressed` fails with an error ending in `→ 404`. | The comment id does not exist, for example it was mistyped or the comment was deleted. | Run `list_comments` and use an id from its reply. |
 | `get_dashboard_url` says the activity dashboard is not running. | The bridge did not start (port 9800 busy) or `LOUPE_BRIDGE_PORT` is `0`. | Free the port or set `LOUPE_BRIDGE_PORT` to a free port, then restart the client. |
 | Claude Code does not list `loupe` in `/mcp`. | `.mcp.json` is not in the directory where you started Claude Code, or you declined the trust prompt. | Start Claude Code from the project root and approve the server. |
-| `php artisan mcp:start loupe` fails with `Command "mcp:start" is not defined.` | `laravel/mcp` is not installed, for example after `composer install --no-dev`. Without it the package does not register its MCP server. | Run `composer require laravel/mcp:^0.8` in the app's root directory (without `--dev` on a production-only install), then run `php artisan mcp:start loupe` again. |
+| `php artisan mcp:start loupe` fails with `Command "mcp:start" is not defined.` | `laravel/mcp` is not installed, for example after `composer install --no-dev`. Without it the package does not register its MCP server. | Run `composer require laravel/mcp:^1.2.1` in the app's root directory (without `--dev` on a production-only install), then run `php artisan mcp:start loupe` again. |
 
 ## Background: how a comment moves through the board
 
@@ -266,7 +266,7 @@ The Node server has 19 tools. The list is asserted by the package's tests.
 | Companion chat | `get_companion_messages`, `reply_to_companion` | Read and answer messages sent from the widget's experimental Chat tab |
 | Agent activity | `get_activity_summary`, `get_recent_events`, `get_files_touched`, `get_dashboard_url`, `install_agent_hooks` | Summarize what the agent did, install the Claude Code hooks that record it, and give the address of the activity page |
 
-The Laravel server has 4 tools: list comments, get a comment, propose a change and update the status. With `laravel/mcp` 0.8 their names come from the class names, so they appear as `list-comments`, `get-comment`, `propose-change` and `update-status`.
+The Laravel server has 4 tools: list comments, get a comment, propose a change and update the status. With `laravel/mcp` 1.x their names come from the class names, so they appear as `list-comments`, `get-comment`, `propose-change` and `update-status`.
 
 For every argument and environment variable, see the [MCP server reference](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/reference/mcp.md).
 
