@@ -10,6 +10,7 @@ Package page: [loupekit/laravel on Packagist](https://packagist.org/packages/lou
 - [Install](#install)
 - [Verify](#verify)
 - [Authorize users](#authorize-users)
+- [Keep screenshots private (optional)](#keep-screenshots-private-optional)
 - [Connect to Loupe Hub (optional)](#connect-to-loupe-hub-optional)
 - [Connect Claude Code (optional)](#connect-claude-code-optional)
 - [Upgrade](#upgrade)
@@ -151,6 +152,30 @@ To give named people access with the gates:
    You should see `sara@acme.com` get the widget and the dashboard, and other signed-in users get a 403 `You are not authorized to use Loupe.` from Loupe's routes.
 
 For closures in config, `Loupe::useWhen()`, turning off the local shortcut, and who appears in *@mention lists* (the people the widget suggests when you type `@`), see [Control who can use Loupe in Laravel](https://github.com/mohamed-ashraf-elsaed/loupe/blob/main/docs/how-to/laravel-authorize.md).
+
+## Keep screenshots private (optional)
+
+By default, anyone who holds a screenshot link can open it: the read route `GET {path}/v1/blobs/{id}` is public and the answer is cached for a year. From 0.17.0 you can require a signed-in user who may use Loupe.
+
+1. In `config/loupe.php`, set the blob middleware and a private disk:
+
+   ```php
+   'middleware' => [
+       'api' => ['web', 'loupe.auth'],
+       'dashboard' => ['web', 'loupe.auth'],
+       'blobs' => ['web', 'loupe.auth'],
+   ],
+
+   'disk' => env('LOUPE_DISK', 'local'),
+   ```
+
+   Loupe adds `loupe.authorize:use` to the `blobs` stack for you.
+
+2. Move the files already on the `public` disk (`storage/app/public/loupe/screenshots`) to the private disk under the same path, so the saved links keep working.
+
+   You should see a guest get 401 (or the login page), a signed-in user without the `use` ability get 403, and an allowed user get the file with `Cache-Control: private, no-store, max-age=0`.
+
+Apps that receive your tickets through Loupe Hub download the screenshot without a session, so they cannot fetch a protected one.
 
 ## Connect to Loupe Hub (optional)
 

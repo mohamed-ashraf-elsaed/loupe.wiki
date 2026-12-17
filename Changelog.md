@@ -12,6 +12,7 @@ Terms used on this page:
 
 | Version | Date | Theme |
 |---|---|---|
+| [0.17.0](#0170--2026-12-17) | 2026-12-17 | Private screenshots on Laravel (optional) |
 | [0.15.2](#0152--2026-12-16) | 2026-12-16 | Laravel MCP moves to `laravel/mcp` ^1.2.1 (security) |
 | [0.15.1](#0151--2026-12-15) | 2026-12-15 | Cheaper widget polling on Laravel (conditional GETs) |
 | [0.15.0](#0150--2026-11-01) | 2026-11-01 | Laravel 11 dropped; docs move to loupe.mohamedashrafelsaed.com |
@@ -21,6 +22,12 @@ Terms used on this page:
 | [0.13.1](#0131--2026-10-05) | 2026-10-05 | The widget refreshes every 10 seconds |
 | [0.13.0](#0130--2026-10-04) | 2026-10-04 | Two-way sync between projects; replies and mentions on Laravel |
 | [0.12.0](#0120--2026-10-04) | 2026-10-04 | Tickets between projects; live Activity on Laravel |
+
+## 0.17.0 — 2026-12-17
+
+**Security**
+
+- **Laravel:** the screenshot read route `GET {path}/v1/blobs/{id}` can be protected. Set `loupe.middleware.blobs` to a stack such as `['web', 'loupe.auth']`; Loupe adds `loupe.authorize:use`, so a guest is sent to log in (401 for JSON), a signed-in user without the `use` ability gets 403, and the file is sent with `Cache-Control: private, no-store, max-age=0`. Pair it with a private `loupe.disk`. The default (`null`) keeps the route public, as before. Every answer now carries `X-Content-Type-Options: nosniff`. See [Keep screenshots private](Laravel#keep-screenshots-private-optional).
 
 ## 0.15.2 — 2026-12-16
 
